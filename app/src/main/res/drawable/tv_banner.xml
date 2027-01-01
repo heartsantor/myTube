@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:fillColor="@color/icon_background" android:pathData="M0,0h320v180h-320z" />
+    <path
+        android:pathData="M89.5,70.5 A27,27 0 1 1 70,63"
+        android:strokeColor="@color/icon_accent"
+        android:strokeLineCap="round"
+        android:strokeWidth="5" />
+    <path
+        android:fillColor="@color/icon_accent"
+        android:pathData="M63.5,79 L81,90 L63.5,101 Z"
+        android:strokeColor="@color/icon_accent"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4" />
+    <!-- "myTube", drawn as strokes so that no font is needed -->
+    <path
+        android:pathData="M120,104 V82 M120,90 A8,8 0 0 1 136,90 V104 M136,90 A8,8 0 0 1 152,90 V104
+            M160,82 L169,103 M178,82 L166,111 A5,5 0 0 1 160,114
+            M183,74 H205 M194,74 V104
+            M210,82 V95 A8.5,8.5 0 0 0 227,95 V82 M227,95 V104
+            M237,72 V104 M237,93 A9,10 0 1 1 237,93.5
+            M264,93 H282 A9,10 0 1 0 279,101"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5" />
+</vector>

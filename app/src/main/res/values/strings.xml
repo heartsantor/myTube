@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">myTube</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_subscriptions">Subscriptions</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- General -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="remove">Remove</string>
+    <string name="clear">Clear</string>
+    <string name="close">Close</string>
+    <string name="more_options">More options</string>
+    <string name="try_again">Try again</string>
+    <string name="nothing_here">Nothing here yet</string>
+    <string name="load_failed">Could not load this. Check your connection and try again.</string>
+    <string name="live">LIVE</string>
+    <string name="views">%s views</string>
+    <string name="subscribers">%s subscribers</string>
+    <string name="verified">Verified</string>
+    <plurals name="video_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
+
+    <!-- Home -->
+    <string name="continue_watching">Continue watching</string>
+    <string name="for_you">For you</string>
+    <string name="from_subscriptions">New from your subscriptions</string>
+    <string name="feed_music">Music videos</string>
+    <string name="feed_gaming">Trending in gaming</string>
+    <string name="feed_news">News</string>
+    <string name="feed_trailers">Trailers</string>
+    <string name="feed_live">Live now</string>
+
+    <!-- Search -->
+    <string name="search_hint">Search or paste a link</string>
+    <string name="voice_search">Voice search</string>
+    <string name="filter_all">All</string>
+    <string name="filter_videos">Videos</string>
+    <string name="filter_channels">Channels</string>
+    <string name="filter_playlists">Playlists</string>
+    <string name="no_results">No results. Try other words.</string>
+
+    <!-- Subscriptions -->
+    <string name="subscribe">Subscribe</string>
+    <string name="subscribed">Subscribed</string>
+    <string name="refresh">Refresh</string>
+    <string name="refreshing">Checking channels: %1$d of %2$d</string>
+    <string name="refresh_failed">%d channels could not be checked</string>
+    <string name="no_subscriptions">Subscribe to a channel and its new videos appear here. Coming from YouTube or NewPipe? Import your channels in Settings.</string>
+    <string name="group_all">All</string>
+    <string name="group">Group</string>
+    <string name="group_hint">Group name, empty for none</string>
+
+    <!-- Library -->
+    <string name="history">History</string>
+    <string name="history_search">Search your history</string>
+    <string name="history_empty">Videos you watch show up here. They are only stored on this device.</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_history_confirm">This deletes your whole watch history and the suggestions based on it. It cannot be undone.</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="watch_later">Watch later</string>
+    <string name="favorites">Favorites</string>
+    <string name="your_playlists">Your playlists</string>
+    <string name="saved_playlists">Saved from YouTube</string>
+    <string name="new_playlist">New playlist</string>
+    <string name="playlist_name">Name</string>
+    <string name="rename">Rename</string>
+    <string name="delete_playlist">Delete playlist</string>
+    <string name="delete_playlist_confirm">Delete “%s”? The videos themselves are not affected.</string>
+    <string name="play_all">Play all</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="save_playlist">Save playlist</string>
+    <string name="saved">Saved</string>
+
+    <!-- Channel -->
+    <string name="tab_videos">Videos</string>
+    <string name="tab_shorts">Shorts</string>
+    <string name="tab_live">Live</string>
+    <string name="tab_playlists">Playlists</string>
+
+    <!-- Video menu -->
+    <string name="play_next">Play next</string>
+    <string name="add_to_queue">Add to queue</string>
+    <string name="add_to_playlist">Add to playlist</string>
+    <string name="go_to_channel">Go to channel</string>
+    <string name="hide_channel">Hide this channel</string>
+    <string name="share">Share</string>
+    <string name="remove_from_history">Remove from history</string>
+    <string name="remove_from_playlist">Remove from playlist</string>
+
+    <!-- Player -->
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="seek_bar">Position</string>
+    <string name="fullscreen">Full screen</string>
+    <string name="exit_fullscreen">Exit full screen</string>
+    <string name="picture_in_picture">Picture in picture</string>
+    <string name="quality">Quality</string>
+    <string name="quality_auto">Auto</string>
+    <string name="quality_auto_current">Auto (%s)</string>
+    <string name="speed">Speed</string>
+    <string name="subtitles">Subtitles</string>
+    <string name="off">Off</string>
+    <string name="audio_track">Audio track</string>
+    <string name="audio_only">Audio only</string>
+    <string name="chapters">Chapters</string>
+    <string name="comments">Comments</string>
+    <string name="live_chat">Live chat</string>
+    <string name="comments_disabled">Comments are turned off</string>
+    <string name="comment_pinned">Pinned</string>
+    <plurals name="replies">
+        <item quantity="one">%d reply</item>
+        <item quantity="other">%d replies</item>
+    </plurals>
+    <string name="more_replies">Show more replies</string>
+    <string name="related">Related</string>
+    <string name="queue">Queue</string>
+    <string name="description">Description</string>
+    <string name="repeat">Repeat</string>
+    <string name="repeat_off">Off</string>
+    <string name="repeat_one">This video</string>
+    <string name="repeat_all">Whole queue</string>
+    <string name="resize">Picture size</string>
+    <string name="resize_fit">Fit</string>
+    <string name="resize_zoom">Zoom</string>
+    <string name="resize_stretch">Stretch</string>
+    <string name="sleep_timer">Sleep timer</string>
+    <string name="sleep_minutes">%d minutes</string>
+    <string name="sleep_end">End of this video</string>
+    <string name="sleep_active">Stops in %d min</string>
+    <string name="stats">Playback details</string>
+    <string name="skip_segment">Skip: %s</string>
+    <string name="skipped_segment">Skipped: %s</string>
+    <string name="undo">Undo</string>
+    <string name="brightness">Brightness</string>
+    <string name="volume">Volume</string>
+    <string name="error_network">No connection to YouTube. Check your internet.</string>
+    <string name="error_age">This video is age-restricted and needs a YouTube account.</string>
+    <string name="error_private">This video is private.</string>
+    <string name="error_paid">This video is only for members or buyers.</string>
+    <string name="error_country">This video is not available in your country.</string>
+    <string name="error_bot">YouTube is temporarily refusing requests from your network. Try again later or switch networks.</string>
+    <string name="error_unavailable">This video is not available.</string>
+    <string name="error_unsupported">Your device cannot play this video. Another codec in Settings may help.</string>
+    <string name="error_unknown">Playback failed.</string>
+
+    <!-- SponsorBlock categories -->
+    <string name="segment_sponsor">Sponsor</string>
+    <string name="segment_selfpromo">Self-promotion</string>
+    <string name="segment_interaction">Like and subscribe reminder</string>
+    <string name="segment_intro">Intro</string>
+    <string name="segment_outro">End cards</string>
+    <string name="segment_preview">Preview or recap</string>
+    <string name="segment_filler">Off-topic filler</string>
+    <string name="segment_music">Non-music part</string>
+    <string name="segment_skip">Skip</string>
+    <string name="segment_ask">Ask</string>
+
+    <!-- Settings -->
+    <string name="settings_look">Look and region</string>
+    <string name="settings_playback">Playback</string>
+    <string name="settings_sponsorblock">SponsorBlock</string>
+    <string name="settings_privacy">History and privacy</string>
+    <string name="settings_data">Your data</string>
+    <string name="settings_about">About</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Same as device</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_black">Black (OLED)</string>
+    <string name="content_country">Content country</string>
+    <string name="content_language">Content language</string>
+    <string name="same_as_device">Same as device</string>
+    <string name="max_quality_wifi">Highest quality on Wi-Fi</string>
+    <string name="max_quality_mobile">Highest quality on mobile data</string>
+    <string name="no_limit">No limit</string>
+    <string name="codec">Video codec</string>
+    <string name="codec_auto">Automatic</string>
+    <string name="background_mode">When leaving the app</string>
+    <string name="background_stop">Pause</string>
+    <string name="background_audio">Keep playing sound</string>
+    <string name="background_pip">Picture in picture</string>
+    <string name="seek_step">Jump forward and back</string>
+    <string name="seconds">%d seconds</string>
+    <string name="autoplay">Play the next video automatically</string>
+    <string name="resume">Continue where you stopped</string>
+    <string name="gestures">Swipe for brightness and volume</string>
+    <string name="subtitle_size">Subtitle size</string>
+    <string name="sponsorblock_enable">Skip sponsors and other segments</string>
+    <string name="sponsorblock_about">Uses the community database at sponsor.ajay.app. Only a part of the scrambled video ID is sent, never the video itself.</string>
+    <string name="save_history">Save watch history</string>
+    <string name="save_history_about">Also needed for “Continue watching” and “For you”.</string>
+    <string name="save_searches">Save searches</string>
+    <string name="clear_searches">Clear saved searches</string>
+    <string name="hide_shorts">Hide Shorts</string>
+    <string name="hide_watched">Hide watched videos in subscriptions</string>
+    <string name="hidden_channels">Hidden channels</string>
+    <string name="unhide">Show again</string>
+    <string name="data_about">Everything is stored on this device only. Make a backup before you switch devices or uninstall.</string>
+    <string name="export_backup">Create backup</string>
+    <string name="import_backup">Restore backup</string>
+    <string name="import_subscriptions">Import subscriptions</string>
+    <string name="import_subscriptions_about">subscriptions.csv from Google Takeout, or a NewPipe export</string>
+    <string name="done_export">Backup saved</string>
+    <string name="done_import">Backup restored</string>
+    <string name="done_subscriptions">%d channels imported</string>
+    <string name="file_failed">That file could not be used</string>
+    <string name="version">Version %s</string>
+    <string name="source_code">Source code</string>
+    <string name="about_text">Free software under the GNU GPL v3. Not affiliated with YouTube or Google.</string>
+</resources>

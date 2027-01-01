@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Header and bar -->
+    <string name="channel_page_more">more</string>
+    <string name="channel_page_less">less</string>
+    <string name="channel_page_search">Search in this channel</string>
+    <string name="channel_page_search_in">Search in %s</string>
+    <string name="channel_page_empty">This channel has no videos yet.</string>
+    <string name="channel_page_is_hidden">You have hidden this channel, so its videos are not shown.</string>
+
+    <!-- Tabs and lists -->
+    <string name="channel_page_releases">Releases</string>
+    <string name="channel_page_podcasts">Podcasts</string>
+    <string name="channel_page_courses">Courses</string>
+    <string name="channel_page_posts">Posts</string>
+    <string name="channel_page_latest">Latest</string>
+    <string name="channel_page_popular">Popular</string>
+    <string name="channel_page_oldest">Oldest</string>
+
+    <!-- Posts -->
+    <string name="channel_page_picture">Picture</string>
+    <plurals name="channel_page_likes">
+        <item quantity="one">%s like</item>
+        <item quantity="other">%s likes</item>
+    </plurals>
+    <plurals name="channel_page_comments">
+        <item quantity="one">%s comment</item>
+        <item quantity="other">%s comments</item>
+    </plurals>
+    <plurals name="channel_page_votes">
+        <item quantity="one">%s vote</item>
+        <item quantity="other">%s votes</item>
+    </plurals>
+
+    <!-- About -->
+    <string name="channel_page_about">About this channel</string>
+    <string name="channel_page_links">Links</string>
+    <string name="channel_page_more_info">More info</string>
+    <string name="channel_page_joined">Joined %s</string>
+</resources>

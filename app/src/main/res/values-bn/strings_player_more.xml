@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="queue_replaced">আপনার আগের কিউ বদলে গেছে</string>
+
+    <string name="jump_ahead">%s-এ এগিয়ে যান</string>
+    <string name="jump_back">%s-এ ফিরে যান</string>
+    <string name="jump_to_highlight">মূল অংশে যান</string>
+    <string name="sound_off">সাউন্ড বন্ধ আছে</string>
+
+    <string name="whole_video_sponsor">পুরো ভিডিওটিই স্পনসর করা</string>
+    <string name="whole_video_selfpromo">পুরো ভিডিওটিই নিজের প্রচার</string>
+    <string name="whole_video_access">ক্রিয়েটর জিনিসটি ফ্রি বা কম দামে পেয়েছেন</string>
+    <string name="segment_hook">টিজার বা শুভেচ্ছা</string>
+    <string name="segment_hook_about">“শেষ পর্যন্ত দেখুন”, শুরুর শুভেচ্ছা আর শেষের বিদায়</string>
+    <string name="jump_to_highlight_about">ভিডিওর শুরুতে একটি বাটন আসবে। বেশিরভাগ মানুষ যে অংশ খোঁজেন, বাটনটি সরাসরি সেখানে নিয়ে যাবে</string>
+
+    <string name="mute">সাউন্ড বন্ধ রাখুন</string>
+
+    <string name="translate_to">অন্য ভাষায় অনুবাদ করুন…</string>
+    <string name="translate_about">YouTube মেশিন দিয়ে অনুবাদ করে, তাই ভুল থাকতে পারে।</string>
+    <string name="translating">ক্যাপশন অনুবাদ হচ্ছে…</string>
+    <string name="translation_refused">YouTube এখন অনুবাদ দিচ্ছে না। পরে আবার চেষ্টা করুন।</string>
+
+    <string name="for_this_channel">এই চ্যানেলের জন্য</string>
+    <string name="for_this_channel_about">%s-এর সব ভিডিওর জন্য সেভ থাকবে।</string>
+    <string name="as_other_videos">অন্য ভিডিওর মতোই</string>
+
+    <string name="on_mobile_data">মোবাইল ডাটা চলছে। ছবির কোয়ালিটি: সর্বোচ্চ %s</string>
+    <string name="on_mobile_data_unlimited">মোবাইল ডাটা চলছে। ছবির কোয়ালিটি: সীমা নেই</string>
+    <string name="mobile_data_notice">মোবাইল ডাটা চললে জানান</string>
+    <string name="mobile_data_notice_about">ভিডিওতে মোবাইল ডাটা খরচ শুরু হলে ছোট একটি মেসেজ দেখাবে</string>
+
+    <string name="starts_any_moment">যেকোনো মুহূর্তে শুরু হবে</string>
+    <plurals name="days">
+        <item quantity="one">%d দিন</item>
+        <item quantity="other">%d দিন</item>
+    </plurals>
+
+    <string name="pitch">সুরের স্কেল</string>
+    <string name="pitch_about">প্রতি ধাপে আধা স্কেল বদলায়, শুধু এই ভিডিওর জন্য। স্পিড একই থাকে।</string>
+    <string name="lower">স্কেল কমান</string>
+    <string name="higher">স্কেল বাড়ান</string>
+
+    <string name="sleep_after_video">ভিডিও শেষ হতে দিন</string>
+    <string name="sleep_after_video_about">সময় শেষ হলেও চলতে থাকা ভিডিওটি শেষ পর্যন্ত চলবে</string>
+    <string name="bedtime_after_video">আগে ভিডিও শেষ হতে দিন</string>
+    <string name="bedtime_after_video_about">ভিডিওর মাঝখানে না থামিয়ে পরের ভিডিওর আগে মনে করিয়ে দেবে</string>
+
+    <string name="open_in_other_player">অন্য প্লেয়ারে খুলুন</string>
+</resources>

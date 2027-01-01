@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- All playlists -->
+    <string name="playlists">Playlists</string>
+    <string name="playlists_own">Yours</string>
+    <string name="playlists_saved">From YouTube</string>
+    <string name="playlists_mixes">Mixes</string>
+    <string name="playlists_empty">Put videos together in a playlist, for example music or things to learn.</string>
+    <string name="sort_recent">Recently used</string>
+
+    <!-- A playlist -->
+    <string name="playlist_deleted">“%s” deleted</string>
+    <string name="playlist_gone">This playlist no longer exists.</string>
+    <string name="playlist_empty">This playlist is empty. Find a video, tap its three dots and choose “Save to playlist”.</string>
+    <string name="watch_later_empty">Keep videos for later: tap the three dots of a video and save it to this list.</string>
+    <string name="add_videos">Add videos</string>
+    <string name="search_playlist">Search this list</string>
+    <string name="share_playlist">Share playlist</string>
+    <string name="share_as_link">As a link</string>
+    <string name="share_as_link_about">Opens the videos one after the other</string>
+    <string name="share_as_link_first">Opens only the first %1$d of %2$d</string>
+    <string name="share_as_text">As text</string>
+    <string name="share_as_text_about">All titles with their links</string>
+    <string name="share_as_text_first">Only the first %1$d of %2$d, with their links</string>
+    <string name="remove_watched">Remove watched videos</string>
+    <plurals name="seen_to_the_end">
+        <item quantity="one">%d video seen to the end</item>
+        <item quantity="other">%d videos seen to the end</item>
+    </plurals>
+    <plurals name="videos_removed_from">
+        <item quantity="one">Removed from %2$s</item>
+        <item quantity="other">%1$d videos removed from %2$s</item>
+    </plurals>
+    <string name="filter_unwatched">Unwatched</string>
+
+    <!-- Order -->
+    <string name="sort_by">Sort by</string>
+    <string name="sort_manual">My own order</string>
+    <string name="sort_manual_about">You can move the videos up and down</string>
+    <string name="sort_added_newest">Last added first</string>
+    <string name="sort_added_oldest">First added first</string>
+    <string name="sort_published_newest">Newest videos first</string>
+    <string name="sort_published_oldest">Oldest videos first</string>
+    <string name="sort_popular">Most views first</string>
+    <string name="sort_title">Title, A to Z</string>
+    <string name="sort_shortest">Shortest first</string>
+    <string name="drag_to_move">Drag to move</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="move_to_top">Move to the top</string>
+    <string name="move_to_bottom">Move to the bottom</string>
+    <string name="moved">Moved</string>
+
+    <!-- Several videos at once -->
+    <string name="select_videos">Select videos</string>
+    <string name="tap_to_select">Tap to select</string>
+    <string name="select_all">Select all</string>
+    <string name="select_none">Select none</string>
+    <string name="stop_selecting">Stop selecting</string>
+    <plurals name="selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <plurals name="videos_play_next">
+        <item quantity="one">%d video plays next</item>
+        <item quantity="other">%d videos play next</item>
+    </plurals>
+    <plurals name="videos_added_to_queue">
+        <item quantity="one">%d video added to the queue</item>
+        <item quantity="other">%d videos added to the queue</item>
+    </plurals>
+    <plurals name="save_videos_to">
+        <item quantity="one">Save %d video to…</item>
+        <item quantity="other">Save %d videos to…</item>
+    </plurals>
+    <plurals name="videos_saved_to">
+        <item quantity="one">%1$d video saved to %2$s</item>
+        <item quantity="other">%1$d videos saved to %2$s</item>
+    </plurals>
+    <string name="already_in_playlist">Already in %s</string>
+
+    <!-- A playlist from YouTube -->
+    <string name="mix_about">A mix without end, made by YouTube</string>
+    <string name="save_to_you">Save to You</string>
+    <string name="saved_to_you">Saved. You find it on the page “You”.</string>
+    <string name="remove_from_you">Remove from You</string>
+    <string name="removed_from_you">Removed from “You”</string>
+    <string name="copy_playlist">Copy to your own playlists</string>
+    <plurals name="videos_copied">
+        <item quantity="one">%d video copied to a playlist of your own</item>
+        <item quantity="other">%d videos copied to a playlist of your own</item>
+    </plurals>
+    <string name="copy_failed">The list could not be copied. Check your connection and try again.</string>
+    <string name="open">Open</string>
+    <string name="loading_whole_list">Loading the whole list: %d</string>
+</resources>

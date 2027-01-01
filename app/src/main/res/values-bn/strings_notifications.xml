@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications">নোটিফিকেশন</string>
+
+    <string name="channel_reminders">রিমাইন্ডার</string>
+    <string name="notification_live">%s এখন লাইভে</string>
+    <plurals name="notification_and_more">
+        <item quantity="one">%1$s · আরও %2$dটি</item>
+        <item quantity="other">%1$s · আরও %2$dটি</item>
+    </plurals>
+    <plurals name="notification_new_videos">
+        <item quantity="one">%dটি নতুন ভিডিও</item>
+        <item quantity="other">%dটি নতুন ভিডিও</item>
+    </plurals>
+    <string name="notification_starts_at">%s-এ শুরু হবে</string>
+    <string name="notification_started_at">%s-এ শুরু হয়েছে</string>
+
+    <string name="bell_is_on">%s-এ নতুন ভিডিও এলে নোটিফিকেশন পাবেন</string>
+    <string name="bell_is_off">%s-এর নোটিফিকেশন বন্ধ করা হয়েছে</string>
+    <plurals name="bells_are_on_again">
+        <item quantity="one">নোটিফিকেশন আবার চালু হয়েছে, সাথে আরও %dটি চ্যানেলের</item>
+        <item quantity="other">নোটিফিকেশন আবার চালু হয়েছে, সাথে আরও %dটি চ্যানেলের</item>
+    </plurals>
+    <string name="remind_me">মনে করিয়ে দিন</string>
+    <string name="reminder_set">রিমাইন্ডার দেওয়া আছে</string>
+    <string name="reminder_added">শুরু হওয়ার একটু আগে জানিয়ে দেওয়া হবে</string>
+    <string name="reminder_removed">রিমাইন্ডার সরানো হয়েছে</string>
+    <string name="notifications_blocked">Android এই অ্যাপকে নোটিফিকেশন দেখাতে দিচ্ছে না। ডিভাইসের সেটিংসে গিয়ে অনুমতি দিতে পারেন।</string>
+    <string name="open_settings">সেটিংস খুলুন</string>
+
+    <string name="alerts_intro">কোনো চ্যানেলের বেল চালু করলে তার নতুন ভিডিওর নোটিফিকেশন পাবেন। ভিডিওগুলো এখানেও থাকবে।</string>
+    <string name="alerts_for_all">সব চ্যানেলের জন্য চালু করুন</string>
+    <string name="alerts_choose">চ্যানেল বেছে নিন</string>
+    <string name="alerts_are_on">আপনার সব চ্যানেলের নতুন ভিডিওর নোটিফিকেশন পাবেন</string>
+    <string name="alerts_paused">নতুন ভিডিওর নোটিফিকেশন বন্ধ আছে।</string>
+    <string name="alerts_resume">আবার চালু করুন</string>
+    <string name="alerts_no_channels">আগে কোনো চ্যানেল সাবস্ক্রাইব করুন। তাহলে তার নতুন ভিডিওর নোটিফিকেশন পাবেন।</string>
+    <string name="alerts_not_on_tv">নতুন ভিডিওর নোটিফিকেশন শুধু ফোন আর ট্যাবলেটে আসে। এখানে নতুন ভিডিও পাবেন “সাবস্ক্রিপশন” পেজে।</string>
+    <string name="alerts_nothing_new">এখনও নতুন কোনো ভিডিও নেই। এলেই এখানে দেখতে পাবেন।</string>
+    <string name="alerts_check_now">এখনই খুঁজুন</string>
+    <string name="alerts_mark_read">সব পড়া হয়েছে বলে চিহ্ন দিন</string>
+    <string name="alerts_unread">নতুন</string>
+    <string name="alerts_remove">এই লিস্ট থেকে সরান</string>
+    <string name="alerts_removed">লিস্ট থেকে সরানো হয়েছে</string>
+    <string name="alerts_channel_off">%s-এর নোটিফিকেশন বন্ধ করুন</string>
+    <string name="alerts_settings">নোটিফিকেশন সেটিংস</string>
+    <string name="alerts_sound">সাউন্ড ও অন্যান্য</string>
+    <string name="alerts_sound_about">আপনার ডিভাইসের সেটিংস খুলবে</string>
+    <string name="alerts_sound_words">রিংটোন, ভাইব্রেশন, সাউন্ড, শব্দ, সাইলেন্ট, ringtone, vibration, sound, shobdo, silent, badge</string>
+</resources>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_intro">আপনার সবকিছু শুধু এই ডিভাইসেই থাকে। ডিভাইস বদলানোর বা অ্যাপ মোছার আগে একটি ব্যাকআপ সেভ করে নিন।</string>
+    <string name="backup_create">ব্যাকআপ সেভ করুন</string>
+    <string name="backup_create_about">একটি ফাইলেই সবকিছু থাকবে, আপনার সেটিংসও</string>
+    <string name="backup_create_words">ব্যাকআপ, এক্সপোর্ট, সেভ, কপি, নতুন ফোন, backup, bekap, export, save, copy, notun phone, new phone</string>
+    <string name="backup_restore">ব্যাকআপ ফিরিয়ে আনুন</string>
+    <string name="backup_restore_about">কী কী ফিরিয়ে আনবেন, আপনিই বেছে নেবেন</string>
+    <string name="backup_restore_words">রিস্টোর, ব্যাকআপ, ইমপোর্ট, ফেরত, নতুন ফোন, restore, backup, import, load, firiye ana, notun phone, new phone</string>
+    <string name="backup_auto_words">অটোমেটিক, অটো ব্যাকআপ, প্রতিদিন, সাপ্তাহিক, মাসিক, ফোল্ডার, automatic, auto backup, schedule, folder, daily, weekly, monthly, protidin, shoptaho</string>
+    <string name="backup_folder">ব্যাকআপের ফোল্ডার</string>
+    <string name="backup_folder_value">%1$s, শেষ ব্যাকআপ %2$s</string>
+    <string name="backup_folder_gone">ফোল্ডারটি আর পাওয়া যাচ্ছে না। অন্য ফোল্ডার বেছে নিতে ট্যাপ করুন।</string>
+    <string name="backup_saved">ব্যাকআপ সেভ হয়েছে</string>
+
+    <string name="import_title">YouTube বা অন্য অ্যাপ থেকে নিয়ে আসুন</string>
+    <string name="import_row">ইমপোর্ট করুন</string>
+    <string name="import_row_about">YouTube, NewPipe, FreeTube ও অন্য অ্যাপের সাবস্ক্রিপশন, প্লেলিস্ট আর হিস্ট্রি</string>
+    <string name="import_words">ইমপোর্ট, সাবস্ক্রিপশন, প্লেলিস্ট, হিস্ট্রি, টেকআউট, import, google takeout, newpipe, tubular, freetube, libretube, opml, csv, subscriptions, playlists, history</string>
+    <string name="import_intro">YouTube বা অন্য অ্যাপ থেকে পাওয়া ফাইলটি বেছে নিন। এখানে আগে থেকে যা আছে, তা থেকে যাবে।</string>
+    <string name="import_choose">ফাইল বেছে নিন</string>
+    <string name="import_choose_other">অন্য ফাইল বেছে নিন</string>
+    <string name="import_youtube">YouTube থেকে ফাইল কীভাবে পাবেন</string>
+    <string name="import_step_1">ব্রাউজারে takeout.google.com খুলে সাইন ইন করুন।</string>
+    <string name="import_step_2">“Deselect all”-এ ট্যাপ করে সব টিক তুলে দিন। তারপর শুধু “YouTube and YouTube Music”-এ টিক দিন।</string>
+    <string name="import_step_3">“Multiple formats”-এ ট্যাপ করুন। সেখানে history-র জন্য HTML-এর বদলে JSON বেছে নিন।</string>
+    <string name="import_step_4">এরপর এগিয়ে গিয়ে এক্সপোর্ট তৈরি করুন। ফাইল তৈরি হলে Google আপনাকে ইমেইল পাঠাবে। এতে কয়েক মিনিট থেকে কয়েক ঘণ্টা লাগতে পারে।</string>
+    <string name="import_step_5">ZIP ফাইলটি এই ডিভাইসে ডাউনলোড করে এখানে বেছে নিন। ফাইলটি আনজিপ করতে হবে না।</string>
+    <string name="import_step">%1$d. %2$s</string>
+    <string name="import_open_takeout">takeout.google.com খুলুন</string>
+    <string name="import_apps">অন্য অ্যাপ থেকে</string>
+    <string name="import_apps_text">NewPipe, Tubular, LibreTube বা FreeTube-এর সেটিংসে গিয়ে এক্সপোর্ট করুন। ফিড রিডার থেকে আনতে চাইলে OPML ফাইলটি নিন।</string>
+    <string name="import_reading">ফাইলটি পড়া হচ্ছে। বড় ফাইল হলে এক মিনিট লাগতে পারে।</string>
+
+    <string name="import_problem_unknown">এই ফাইলে ইমপোর্ট করার মতো কিছু নেই।</string>
+    <string name="import_problem_empty">ফাইলটি চেনা গেছে, কিন্তু এতে YouTube-এর কিছু নেই।</string>
+    <string name="import_problem_html">এই হিস্ট্রি ওয়েব পেজ (HTML) হিসেবে সেভ করা, তাই পড়া যায় না। আবার এক্সপোর্ট করুন আর history-র জন্য JSON বেছে নিন।</string>
+    <string name="import_problem_newer">ব্যাকআপটি অ্যাপের আরও নতুন ভার্সনে তৈরি। আগে অ্যাপ আপডেট করুন।</string>
+    <string name="import_problem_broken">ফাইলটি নষ্ট বা অসম্পূর্ণ। আবার ডাউনলোড বা সেভ করে দেখুন।</string>
+
+    <string name="import_from_backup">%s তারিখের ব্যাকআপ</string>
+    <string name="import_from_old_backup">ব্যাকআপ</string>
+    <string name="import_from_takeout">YouTube-এর ফাইল</string>
+    <string name="import_from_app">%s-এর ফাইল</string>
+    <string name="import_from_opml">ফিডের লিস্ট</string>
+    <string name="import_from_links">লিংকের লিস্ট</string>
+    <string name="import_html_skipped">এই ফাইলে দেখার হিস্ট্রি ওয়েব পেজ (HTML) হিসেবে আছে, তাই পড়া যায় না। হিস্ট্রিও আনতে চাইলে আবার এক্সপোর্ট করুন আর history-র জন্য JSON বেছে নিন।</string>
+    <string name="import_no_title">%s (টাইটেল জানা নেই)</string>
+    <string name="import_titles_follow">Google প্লেলিস্টের ভিডিওর টাইটেল দেয় না। অ্যাপ সেগুলো YouTube থেকে নিয়ে আসে, তাই টাইটেল আসতে একটু সময় লাগবে।</string>
+
+    <string name="part_history">দেখার হিস্ট্রি</string>
+    <string name="part_ratings">লাইক ও ডিসলাইক</string>
+    <string name="part_hidden">লুকানো চ্যানেল ও ভিডিও</string>
+    <string name="part_searches">সার্চ হিস্ট্রি</string>
+    <string name="part_settings_about">আপনার এখনকার সেটিংস বদলে যাবে</string>
+    <string name="part_history_limited">%1$s, মোট %2$sটির মধ্যে সবচেয়ে নতুনগুলো</string>
+    <plurals name="count_channels">
+        <item quantity="one">%sটি চ্যানেল</item>
+        <item quantity="other">%sটি চ্যানেল</item>
+    </plurals>
+    <plurals name="count_playlists">
+        <item quantity="one">%sটি প্লেলিস্ট</item>
+        <item quantity="other">%sটি প্লেলিস্ট</item>
+    </plurals>
+    <plurals name="count_watched">
+        <item quantity="one">%sটি দেখা ভিডিও</item>
+        <item quantity="other">%sটি দেখা ভিডিও</item>
+    </plurals>
+    <plurals name="count_ratings">
+        <item quantity="one">%sটি ভিডিওর লাইক বা ডিসলাইক</item>
+        <item quantity="other">%sটি ভিডিওর লাইক ও ডিসলাইক</item>
+    </plurals>
+    <plurals name="count_moments">
+        <item quantity="one">%sটি সেভ করা মুহূর্ত</item>
+        <item quantity="other">%sটি সেভ করা মুহূর্ত</item>
+    </plurals>
+    <plurals name="count_hidden">
+        <item quantity="one">%sটি লুকানো চ্যানেল বা ভিডিও</item>
+        <item quantity="other">%sটি লুকানো চ্যানেল ও ভিডিও</item>
+    </plurals>
+    <plurals name="count_searches">
+        <item quantity="one">%sটি সার্চ</item>
+        <item quantity="other">%sটি সার্চ</item>
+    </plurals>
+
+    <string name="restore_how">এখানে আগে থেকে যা আছে, তার কী হবে?</string>
+    <string name="restore_merge">এখানে যা আছে, তা থাকবে</string>
+    <string name="restore_merge_about">যা নেই, শুধু তা যোগ হবে। কিছুই হারাবে না।</string>
+    <string name="restore_replace">এখানে যা আছে, তা বদলে যাবে</string>
+    <string name="restore_replace_about">যেগুলোতে টিক দিয়েছেন, সেগুলো আগে এই ডিভাইস থেকে মুছে যাবে</string>
+    <string name="restore_replace_confirm">যেগুলোতে টিক দিয়েছেন, এই ডিভাইস থেকে সেগুলো মুছে যাবে। তার জায়গায় ব্যাকআপে যা আছে, তা আসবে। এটি আর ফেরানো যাবে না।</string>
+    <string name="restore_replace_button">মুছে বদলান</string>
+    <string name="restore_button">ফিরিয়ে আনুন</string>
+    <string name="import_done">যোগ হয়েছে: %s</string>
+    <string name="import_nothing_new">এই ফাইলের সবকিছু আগে থেকেই এখানে আছে</string>
+
+    <string name="export_title">অন্য অ্যাপে ব্যবহার করুন</string>
+    <string name="export_subscriptions">সাবস্ক্রিপশন এক্সপোর্ট করুন</string>
+    <string name="export_subscriptions_about">NewPipe, LibreTube বা ফিড রিডারের জন্য ফাইল</string>
+    <string name="export_subscriptions_words">এক্সপোর্ট, চ্যানেল সেভ, শেয়ার, export, opml, newpipe, save channels, share</string>
+    <string name="export_newpipe">NewPipe ও এরকম অ্যাপের জন্য</string>
+    <string name="export_opml">ফিড রিডারের জন্য (OPML)</string>
+    <string name="export_playlist">প্লেলিস্ট এক্সপোর্ট করুন</string>
+    <string name="export_playlist_about">লিংকসহ লেখা বা টেবিল হিসেবে</string>
+    <string name="export_playlist_words">এক্সপোর্ট, টেক্সট, লেখা, এক্সেল, লিংক, শেয়ার, export, csv, text, excel, spreadsheet, links, share</string>
+    <string name="export_playlist_none">আপনার কোনো প্লেলিস্টে এখনও ভিডিও নেই।</string>
+    <string name="export_text">লেখা</string>
+    <string name="export_text_about">টাইটেল আর লিংক, পড়ার বা কাউকে পাঠানোর জন্য</string>
+    <string name="export_csv">টেবিল</string>
+    <string name="export_csv_about">CSV ফাইল, এক্সেলের মতো অ্যাপে খোলার জন্য</string>
+    <string name="export_done">ফাইল সেভ হয়েছে</string>
+    <string name="file_failed">কাজ হয়নি। ফাইলটি ব্যবহার করা গেল না।</string>
+    <string name="no_file_picker">এই ডিভাইসে ফাইল বেছে নেওয়ার কোনো অ্যাপ নেই।</string>
+</resources>

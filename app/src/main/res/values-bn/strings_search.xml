@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_edit">সার্চের লেখা বদলান</string>
+
+    <string name="search_latest">আগের সার্চ</string>
+    <string name="search_manage">এডিট</string>
+    <string name="search_fill_in">“%s” সার্চের ঘরে বসান</string>
+    <string name="search_forget_one">সার্চ হিস্ট্রি থেকে “%s” সরান</string>
+    <string name="search_forget_confirm">সার্চ হিস্ট্রি থেকে “%s” সরাবেন?</string>
+    <string name="search_forget_all">সব মুছুন</string>
+    <string name="search_open_copied">কপি করা লিংক খুলুন</string>
+    <string name="search_copied_other">কপি করা লিংকটি YouTube-এর কোনো ভিডিও, চ্যানেল বা প্লেলিস্টের নয়।</string>
+
+    <string name="search_showing_results_for">এর ফলাফল দেখানো হচ্ছে: %s</string>
+    <string name="search_instead_for">এটিই সার্চ করুন: %s</string>
+    <string name="search_did_you_mean">আপনি কি এটি খুঁজছেন: %s?</string>
+    <string name="list_show_more">আরও দেখান</string>
+    <string name="search_nothing_with_filters">এই ফিল্টারে কিছু পাওয়া যায়নি।</string>
+    <string name="search_reset_filters">ফিল্টার সরান</string>
+
+    <string name="search_filters">ফিল্টার</string>
+    <string name="search_filters_active">ফিল্টার: %d</string>
+    <string name="search_reset">রিসেট</string>
+    <string name="search_apply">ফলাফল দেখান</string>
+    <string name="search_any">যেকোনো</string>
+    <string name="search_order">আগে দেখান</string>
+    <string name="search_order_relevance">সবচেয়ে মিল</string>
+    <string name="search_order_popularity">সবচেয়ে জনপ্রিয়</string>
+    <string name="search_date">আপলোডের তারিখ</string>
+    <string name="search_this_week">এই সপ্তাহ</string>
+    <string name="search_this_month">এই মাস</string>
+    <string name="search_this_year">এই বছর</string>
+    <string name="search_duration">কত বড়</string>
+    <string name="search_duration_short">৩ মিনিটের কম</string>
+    <string name="search_duration_medium">৩ থেকে ২০ মিনিট</string>
+    <string name="search_duration_long">২০ মিনিটের বেশি</string>
+    <string name="search_features">ফিচার</string>
+    <string name="search_feature_4k">4K</string>
+    <string name="search_feature_hd">HD</string>
+    <string name="search_feature_hdr">HDR</string>
+    <string name="search_feature_creative_commons">Creative Commons</string>
+    <string name="search_feature_location">লোকেশন</string>
+</resources>

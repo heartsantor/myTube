@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_page_more">আরও দেখুন</string>
+    <string name="channel_page_less">কম দেখুন</string>
+    <string name="channel_page_search">এই চ্যানেলে সার্চ করুন</string>
+    <string name="channel_page_search_in">%s-এ সার্চ করুন</string>
+    <string name="channel_page_empty">এই চ্যানেলে এখনও কোনো ভিডিও নেই।</string>
+    <string name="channel_page_is_hidden">আপনি এই চ্যানেল লুকিয়ে রেখেছেন, তাই এর ভিডিও দেখানো হচ্ছে না।</string>
+
+    <string name="channel_page_releases">রিলিজ</string>
+    <string name="channel_page_podcasts">পডকাস্ট</string>
+    <string name="channel_page_courses">কোর্স</string>
+    <string name="channel_page_posts">পোস্ট</string>
+    <string name="channel_page_latest">নতুন</string>
+    <string name="channel_page_popular">জনপ্রিয়</string>
+    <string name="channel_page_oldest">পুরোনো</string>
+
+    <string name="channel_page_picture">ছবি</string>
+    <plurals name="channel_page_likes">
+        <item quantity="one">%s লাইক</item>
+        <item quantity="other">%s লাইক</item>
+    </plurals>
+    <plurals name="channel_page_comments">
+        <item quantity="one">%s কমেন্ট</item>
+        <item quantity="other">%s কমেন্ট</item>
+    </plurals>
+    <plurals name="channel_page_votes">
+        <item quantity="one">%s ভোট</item>
+        <item quantity="other">%s ভোট</item>
+    </plurals>
+
+    <string name="channel_page_about">এই চ্যানেল সম্পর্কে</string>
+    <string name="channel_page_links">লিংক</string>
+    <string name="channel_page_more_info">আরও তথ্য</string>
+    <string name="channel_page_joined">চ্যানেল খোলার তারিখ: %s</string>
+</resources>

@@ -15,14 +15,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.heartsantor.mytube.R
+import io.github.heartsantor.mytube.ui.LocalActions
 import io.github.heartsantor.mytube.ui.LocalIsTv
 
 /** Title row of a second-level screen. */
 @Composable
-fun ScreenBar(title: String, onBack: () -> Unit, actions: @Composable RowScope.() -> Unit = {}) {
+fun ScreenBar(title: String, onBack: () -> Unit = LocalActions.current.back, actions: @Composable RowScope.() -> Unit = {}) {
     Row(
         Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -33,11 +36,12 @@ fun ScreenBar(title: String, onBack: () -> Unit, actions: @Composable RowScope.(
         }
         Text(
             title,
-            Modifier.weight(1f).padding(horizontal = 12.dp),
+            Modifier.weight(1f).padding(horizontal = 12.dp).semantics { if (title.isNotEmpty()) heading() },
             style = MaterialTheme.typography.titleLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+        IncognitoMark()
         actions()
     }
 }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="incognito_about">এখন আপনি যা দেখবেন বা সার্চ করবেন, কিছুই সেভ হবে না। বন্ধ করতে আবার OK চাপুন। অ্যাপ বন্ধ করলে এটিও বন্ধ হয়ে যায়।</string>
+    <string name="liked_empty">দেখার সময় কোনো ভিডিও ভালো লাগলে লাইক বাটন বেছে নিন। পরে ভিডিওটি এখানেই পাবেন।</string>
+    <string name="repeat_part_about">যে অংশ বারবার দেখতে চান, তার শুরুতে গিয়ে “এখান থেকে” বেছে নিন। তারপর শেষে গিয়ে “এই পর্যন্ত” বেছে নিন।</string>
+    <string name="setting_still_watching_about">অনেকক্ষণ রিমোটের কোনো বাটন না চাপলে ভিডিও থেমে যায়, যাতে সারা রাত না চলে</string>
+    <string name="backup_folder_gone">ফোল্ডারটি আর পাওয়া যাচ্ছে না। অন্য ফোল্ডার বেছে নিতে OK চাপুন।</string>
+    <string name="previews_about">যে ভিডিওর ওপর থামবেন, সেটি সাউন্ড ছাড়া চলবে।</string>
+</resources>

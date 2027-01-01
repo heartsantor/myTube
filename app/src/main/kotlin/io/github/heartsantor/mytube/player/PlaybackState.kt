@@ -1,25 +1,54 @@
 package io.github.heartsantor.mytube.player
 
 import androidx.compose.runtime.Immutable
-import androidx.media3.common.TrackGroup
 import io.github.heartsantor.mytube.data.remote.SkipSegment
+import io.github.heartsantor.mytube.data.remote.VideoMarks
+import io.github.heartsantor.mytube.data.remote.WatchExtras
 import io.github.heartsantor.mytube.model.Chapter
 import io.github.heartsantor.mytube.model.Video
 import org.schabi.newpipe.extractor.stream.Frameset
-import kotlin.math.abs
 
+/** All times that end in "AtMs" belong to the system clock, all others to the video. */
 @Immutable
 data class PlaybackState(
     val video: Video? = null,
+    /** Null until the page of the video has been loaded. */
     val details: VideoDetails? = null,
+    /** The video plays, but its [details] could not be loaded. */
+    val pageFailed: Boolean = false,
     val loading: Boolean = false,
     val error: PlaybackError? = null,
+    /** With an [error] in a queue: when the next video starts unless the user calls `cancelSkip`. */
+    val skipAtMs: Long? = null,
+    /** With [PlaybackError.UPCOMING]: when the video starts, if that is known. Some are a little late. */
+    val opensAtMs: Long? = null,
+    /** The video is over and nothing else has started yet. */
+    val ended: Boolean = false,
+    /** The countdown to the next video. */
+    val upNext: UpNext? = null,
+    /** Paused because nobody has touched anything for hours. Playing on answers the question. */
+    val stillWatching: Boolean = false,
+    /** Paused until the user calls `dismissReminder`. */
+    val reminder: Reminder? = null,
 
     val queue: List<Video> = emptyList(),
     val queueIndex: Int = 0,
+    /** See [PlayQueue.byHand]. */
+    val queueByHand: Boolean = false,
+    val queueSource: OpenList? = null,
 
     val tracks: TrackOptions = TrackOptions(),
-    val segments: List<SkipSegment> = emptyList(),
+    /** Shown instead of the captions in [tracks]. */
+    val translation: Translation? = null,
+    val speed: Float = 1f,
+    /** In half tones. */
+    val pitch: Int = 0,
+    val muted: Boolean = false,
+    val repeatMode: RepeatMode = RepeatMode.OFF,
+    /** The part that plays over and over. */
+    val loop: LoopRange? = null,
+    /** What viewers have marked. Empty while SponsorBlock is off, for everything or for this channel. */
+    val marks: VideoMarks = VideoMarks(),
     /** Waiting for the user to confirm the skip. */
     val offeredSkip: SkipSegment? = null,
     /** Just skipped, so it can still be undone. */
@@ -29,9 +58,31 @@ data class PlaybackState(
     val sleepAtEnd: Boolean = false,
     val audioOnly: Boolean = false,
 ) {
-    val hasNext get() = queueIndex < queue.lastIndex
+    val hasNext get() = queueIndex < queue.lastIndex || (repeatMode == RepeatMode.ALL && queue.size > 1)
     val hasPrevious get() = queueIndex > 0
+    val hasCaptionsOn get() = translation != null || tracks.subtitles.any { it.selected }
 }
+
+internal val PlaybackState.playQueue get() = PlayQueue(queue, queueIndex, queueByHand, queueSource)
+
+internal fun PlaybackState.with(queue: PlayQueue) =
+    copy(queue = queue.videos, queueIndex = queue.index, queueByHand = queue.byHand, queueSource = queue.source)
+
+/** What stays when another video starts: the queue and everything that was not chosen for one video only. */
+internal fun PlaybackState.startingWith(queue: PlayQueue) = PlaybackState(
+    video = queue.current,
+    queue = queue.videos,
+    queueIndex = queue.index,
+    queueByHand = queue.byHand,
+    queueSource = queue.source,
+    reminder = reminder,
+    speed = speed,
+    muted = muted,
+    repeatMode = repeatMode,
+    sleepAtMs = sleepAtMs,
+    sleepAtEnd = sleepAtEnd,
+    audioOnly = audioOnly,
+)
 
 @Immutable
 data class VideoDetails(
@@ -46,53 +97,28 @@ data class VideoDetails(
     val portrait: Boolean,
     /** Only for streams that are running; afterwards the comments matter more. */
     val liveChat: String?,
+    /** Empty when that part of the page could not be read; the video plays anyway. */
+    val extras: WatchExtras = WatchExtras(),
 )
+
+enum class RepeatMode { OFF, ONE, ALL }
+
+@Immutable
+data class LoopRange(val startMs: Long, val endMs: Long)
 
 enum class PlaybackError {
-    NETWORK, AGE_RESTRICTED, PRIVATE, PAID, NOT_IN_COUNTRY, BOT_CHECK, UNAVAILABLE, UNSUPPORTED, UNKNOWN
+    NETWORK,
+    AGE_RESTRICTED,
+    PRIVATE,
+    PAID,
+    MEMBERS_ONLY,
+    /** Videos made for kids do not play without an account. */
+    KIDS,
+    /** A live stream or premiere that has not started. */
+    UPCOMING,
+    NOT_IN_COUNTRY,
+    BOT_CHECK,
+    UNAVAILABLE,
+    UNSUPPORTED,
+    UNKNOWN,
 }
-
-@Immutable
-data class TrackOptions(
-    val qualities: List<QualityOption> = emptyList(),
-    /** Null while ExoPlayer picks the quality by itself. */
-    val selectedQuality: QualityOption? = null,
-    val audio: List<AudioOption> = emptyList(),
-    val subtitles: List<SubtitleOption> = emptyList(),
-)
-
-@Immutable
-data class QualityOption(
-    val group: TrackGroup,
-    val index: Int,
-    /** The "1080" in 1080p. */
-    val lines: Int,
-    val fps: Int,
-    val hdr: Boolean,
-    val codec: String,
-    val bitrate: Int,
-) {
-    val label: String
-        get() = buildString {
-            append(lines).append('p')
-            if (fps > 30) append(fps)
-            if (hdr) append(" HDR")
-        }
-}
-
-private val STANDARD_LINES = listOf(144, 240, 360, 480, 720, 1080, 1440, 2160, 4320)
-
-/**
- * The number people know a size by. A widescreen film of 1920×804 is still "1080p", and a vertical
- * video is named after its shorter side.
- */
-internal fun qualityLines(width: Int, height: Int): Int {
-    val lines = maxOf(minOf(width, height), maxOf(width, height) * 9 / 16)
-    return STANDARD_LINES.find { abs(it - lines) <= it / 20 } ?: lines
-}
-
-@Immutable
-data class AudioOption(val group: TrackGroup, val label: String, val language: String?, val selected: Boolean)
-
-@Immutable
-data class SubtitleOption(val group: TrackGroup, val label: String, val language: String?, val selected: Boolean)

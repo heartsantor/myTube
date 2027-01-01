@@ -1,242 +1,398 @@
 package io.github.heartsantor.mytube.ui.player
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.automirrored.outlined.Comment
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PushPin
-import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.requestFocus
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.fromHtml
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
-import io.github.heartsantor.mytube.AppContainer
 import io.github.heartsantor.mytube.R
-import io.github.heartsantor.mytube.data.remote.CommentThread
+import io.github.heartsantor.mytube.data.remote.CommentOrder
 import io.github.heartsantor.mytube.model.Comment
-import io.github.heartsantor.mytube.model.Video
-import io.github.heartsantor.mytube.model.YouTubeIds
-import io.github.heartsantor.mytube.player.PlaybackState
 import io.github.heartsantor.mytube.ui.LocalActions
-import io.github.heartsantor.mytube.ui.LocalContainer
+import io.github.heartsantor.mytube.ui.LocalIsTv
 import io.github.heartsantor.mytube.ui.PagedList
+import io.github.heartsantor.mytube.ui.PagedState
+import io.github.heartsantor.mytube.ui.components.AppSheet
 import io.github.heartsantor.mytube.ui.components.Avatar
-import io.github.heartsantor.mytube.ui.components.LoadingBox
+import io.github.heartsantor.mytube.ui.components.ChoiceRow
+import io.github.heartsantor.mytube.ui.components.KeyboardOnOk
 import io.github.heartsantor.mytube.ui.components.MessageBox
+import io.github.heartsantor.mytube.ui.components.MetaLine
+import io.github.heartsantor.mytube.ui.components.PillRow
+import io.github.heartsantor.mytube.ui.components.RoundIconButton
+import io.github.heartsantor.mytube.ui.components.browserIntent
 import io.github.heartsantor.mytube.ui.components.cardClickable
-import kotlinx.coroutines.delay
+import io.github.heartsantor.mytube.ui.components.shareLink
+import io.github.heartsantor.mytube.ui.components.startsFocus
+import io.github.heartsantor.mytube.ui.components.withLinkColor
+import io.github.heartsantor.mytube.ui.counted
+import io.github.heartsantor.mytube.ui.formatCount
+import io.github.heartsantor.mytube.ui.formatMillis
+import io.github.heartsantor.mytube.ui.playlist.OnNewResults
+import io.github.heartsantor.mytube.ui.playlist.SearchField
 
-class PlayerViewModel(private val container: AppContainer) : ViewModel() {
-    class Comments(val videoId: String, val chatToken: String?, val list: PagedList<CommentThread>) {
-        var disabled by mutableStateOf(false)
-        var liveChat by mutableStateOf(false)
+/** After a conversation has been closed, a remote goes on at the comment it belongs to. */
+@Composable
+private fun CommentLists.rememberStart(items: List<CommentItem>): String? =
+    remember { lastReplies?.takeIf { id -> items.any { it.comment.id == id } } }
+
+@Composable
+internal fun CommentsPanel(frame: PanelFrame, page: VideoPage) {
+    val comments = page.comments
+    LaunchedEffect(comments) { comments.start() }
+    val replies = comments.replies
+    if (replies == null) CommentsPage(frame, page) else key(replies) { RepliesPage(frame, page, replies) }
+}
+
+@Composable
+private fun CommentsPage(frame: PanelFrame, page: VideoPage) {
+    val comments = page.comments
+    val list = rememberListState(page.place(comments.order))
+    val shown = rememberShownComments(comments, list)
+    val firstShown = remember(list) { list.firstVisibleItemIndex }
+
+    PanelHeader(frame, stringResource(R.string.comments), comments.count.takeIf { it >= 0 }?.let { formatCount(it) }) {
+        if (shown.state.items.isNotEmpty()) CommentSearchButton(comments)
     }
-
-    private var current: Comments? = null
-
-    /** Loaded when first looked at, then kept until another video plays. */
-    fun comments(videoId: String, liveChat: String?): Comments {
-        current?.takeIf { it.videoId == videoId && it.chatToken == liveChat }?.let { return it }
-        lateinit var created: Comments
-        created = Comments(
-            videoId,
-            liveChat,
-            PagedList(viewModelScope, { it.comment.id }, keepLast = MAX_COMMENTS) {
-                val page = container.youTube.comments(videoId, liveChat)
-                created.disabled = page.disabled
-                created.liveChat = page.isLiveChat
-                page.comments
-            },
-        )
-        current = created
-        return created
+    if (comments.disabled) return MessageBox(stringResource(R.string.comments_disabled))
+    CommentTools(comments, shown.state.items.size)
+    LazyColumn(Modifier.fillMaxSize().imePadding(), list, contentPadding = PaddingValues(bottom = 24.dp)) {
+        commentRows(comments, shown, firstShown)
     }
+}
 
-    private companion object {
-        const val MAX_COMMENTS = 2_000
+/** The comments on the screen. During a search these are only some of those that are loaded. */
+internal class ShownComments(
+    val items: List<CommentItem>,
+    val paged: PagedList<CommentItem>,
+    val state: PagedState<CommentItem>,
+    /** Where a remote goes on after the replies to this comment. */
+    val start: String?,
+    /** Only the user can load more. */
+    val stopped: Boolean,
+)
+
+@Composable
+internal fun rememberShownComments(comments: CommentLists, list: LazyListState): ShownComments {
+    val paged = comments.list(comments.order)
+    val state = paged.collect()
+    val query = comments.query.orEmpty()
+    val items = remember(state.items, query) { state.items.with(query) }
+    val stopped = loadAhead(list, paged, state, items.size)
+    OnNewResults(query) { list.requestScrollToItem(0) }
+    return ShownComments(items, paged, state, comments.rememberStart(items), stopped)
+}
+
+/** @param firstShown where a remote starts when the list opens */
+internal fun LazyListScope.commentRows(comments: CommentLists, shown: ShownComments, firstShown: Int? = null) {
+    itemsIndexed(shown.items, key = { _, item -> item.comment.id }, contentType = { _, _ -> "comment" }) { i, item ->
+        val startsHere = if (shown.start == null) i == firstShown else item.comment.id == shown.start
+        CommentRow(item, comments, Modifier.startsFocus(startsHere), onReplies = { comments.openReplies(item) })
+    }
+    item("end", contentType = "end") {
+        val isEmpty = shown.items.isEmpty() && !shown.state.loading && shown.state.error == null
+        if (isEmpty) MessageBox(stringResource(if (comments.query == null) R.string.watch_no_comments else R.string.comments_not_found))
+        if (!isEmpty || shown.state.hasMore) PagedEnd(shown.state, shown.stopped, shown.paged::loadMore)
     }
 }
 
 @Composable
-fun CommentsPanel(state: PlaybackState, model: PlayerViewModel) {
-    val video = state.video ?: return
-    // Whether a stream has a chat is only known once its page has loaded.
-    if (video.isLive && state.details == null) return LoadingBox()
-    val liveChat = state.details?.liveChat
-    val comments = remember(video.id, liveChat) { model.comments(video.id, liveChat) }
-    val list by comments.list.state.collectAsStateWithLifecycle()
+internal fun CommentSearchButton(comments: CommentLists) =
+    RoundIconButton(Icons.Filled.Search, stringResource(R.string.comments_search), { comments.query = if (comments.query == null) "" else null })
 
-    val listState = rememberLazyListState()
-    if (comments.liveChat) {
-        // Follow new messages, unless the user scrolled up to read older ones.
-        DisposableEffect(list.items.lastOrNull()?.comment?.id) {
-            if (listState.firstVisibleItemIndex == 0) listState.requestScrollToItem(0)
-            onDispose {}
+/** The order of the comments, or the field to search in those that are [loaded]. */
+@Composable
+internal fun CommentTools(comments: CommentLists, loaded: Int) {
+    val query = comments.query ?: return PillRow(
+        CommentOrder.entries,
+        comments.order,
+        { stringResource(if (it == CommentOrder.TOP) R.string.watch_comments_top else R.string.watch_comments_newest) },
+        { comments.order = it },
+        padding = 16.dp,
+    )
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { if (query.isEmpty()) focus.requestFocus() }
+    BackHandler { comments.query = null }
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), Arrangement.spacedBy(4.dp)) {
+        KeyboardOnOk { modifier, readOnly ->
+            SearchField(query, { comments.query = it }, stringResource(R.string.comments_search), modifier.fillMaxWidth().focusRequester(focus), readOnly)
         }
-        LaunchedEffect(comments) {
-            while (true) {
-                delay(LIVE_CHAT_INTERVAL_MS)
-                comments.list.loadMore()
-            }
-        }
-    }
-    LazyColumn(
-        Modifier.fillMaxSize(),
-        listState,
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-        // A chat is read from the bottom, where new messages arrive.
-        reverseLayout = comments.liveChat,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        items(if (comments.liveChat) list.items.asReversed() else list.items, key = { it.comment.id }) { CommentItem(it) }
-        when {
-            comments.disabled -> item { MessageBox(stringResource(R.string.comments_disabled)) }
-            list.error != null -> item {
-                MessageBox(stringResource(R.string.load_failed), stringResource(R.string.try_again), comments.list::loadMore)
-            }
-            list.loading && list.items.isEmpty() -> item { LoadingBox() }
-            list.hasMore && !comments.liveChat -> item {
-                LaunchedEffect(list.items.size) { comments.list.loadMore() }
-                LoadingBox()
-            }
-        }
+        MetaLine(counted(R.plurals.comments_searched, loaded.toLong()))
     }
 }
 
 @Composable
-private fun CommentItem(thread: CommentThread) {
-    val scope = rememberCoroutineScope()
-    var replies by remember { mutableStateOf<PagedList<CommentThread>?>(null) }
-    val loadReplies = thread.replies
-    Column {
-        CommentBody(thread.comment)
-        if (loadReplies != null && thread.comment.replyCount > 0) {
-            TextButton(
-                { replies = if (replies == null) PagedList(scope, { it.comment.id }, first = loadReplies) else null },
-                Modifier.padding(start = 40.dp),
-            ) { Text(pluralStringResource(R.plurals.replies, thread.comment.replyCount, thread.comment.replyCount)) }
+private fun RepliesPage(frame: PanelFrame, page: VideoPage, replies: Replies) {
+    PanelHeader(frame, stringResource(R.string.watch_replies), formatCount(replies.to.comment.replyCount.toLong()), onBack = page.comments::closeReplies)
+    ReplyList(page.comments, replies, page.place(replies))
+}
+
+/** A comment and under it what others have answered. */
+@Composable
+internal fun ReplyList(comments: CommentLists, replies: Replies, place: ListPlace) {
+    BackHandler(onBack = comments::closeReplies)
+    val state = replies.list.collect()
+    val list = rememberListState(place)
+    val stopped = loadAhead(list, replies.list, state, state.items.size)
+    val start = comments.rememberStart(state.items)
+    LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(bottom = 24.dp)) {
+        item("comment", contentType = "comment") {
+            CommentRow(replies.to, comments, Modifier.background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)).startsFocus(start == null))
         }
-        replies?.let { list ->
-            val state by list.state.collectAsStateWithLifecycle()
-            Column(Modifier.padding(start = 40.dp)) {
-                state.items.forEach { CommentBody(it.comment) }
-                if (state.loading) LoadingBox()
-                else if (state.hasMore || state.error != null) {
-                    TextButton(list::loadMore) { Text(stringResource(R.string.more_replies)) }
-                }
-            }
+        items(state.items, key = { it.comment.id }, contentType = { "reply" }) {
+            CommentRow(it, comments, Modifier.padding(start = 24.dp).startsFocus(it.comment.id == start), small = true, onReplies = { comments.openReplies(it) })
         }
+        item("end", contentType = "end") { PagedEnd(state, stopped, replies.list::loadMore) }
     }
 }
 
+/** @param onReplies null where the replies are already on the screen */
 @Composable
-private fun CommentBody(comment: Comment) {
-    // Focusable, so a remote can scroll through the comments one by one.
-    Row(
-        Modifier.fillMaxWidth().cardClickable(RoundedCornerShape(12.dp)) {}.padding(8.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Avatar(comment.authorAvatar, 32.dp)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (comment.pinned) SmallIcon(Icons.Filled.PushPin, stringResource(R.string.comment_pinned))
-                Text(
-                    comment.author,
-                    Modifier.weight(1f, fill = false).clip(RoundedCornerShape(6.dp)).then(
-                        if (comment.byUploader) Modifier.background(MaterialTheme.colorScheme.primaryContainer).padding(horizontal = 6.dp)
-                        else Modifier,
-                    ),
-                    style = MaterialTheme.typography.labelMedium,
-                    maxLines = 1,
-                )
-                Text(
-                    comment.publishedText.orEmpty(),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                )
-            }
-            HtmlText(comment.textHtml)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (comment.likes != null) {
-                    SmallIcon(Icons.Filled.ThumbUp, null)
-                    Text(comment.likes, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                if (comment.hearted) SmallIcon(Icons.Filled.Favorite, null)
-            }
-        }
-    }
-}
-
-@Composable
-private fun SmallIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String?) =
-    Icon(icon, label, Modifier.size(13.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-
-@Composable
-fun DescriptionPanel(state: PlaybackState) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)) {
-        HtmlText(state.details?.descriptionHtml.orEmpty())
-    }
-}
-
-/** Text with working links. Timestamps jump, YouTube links stay in the app, the rest opens in the browser. */
-@Composable
-fun HtmlText(html: String, modifier: Modifier = Modifier) {
-    val playback = LocalContainer.current.playback
+private fun CommentRow(
+    item: CommentItem,
+    comments: CommentLists,
+    modifier: Modifier = Modifier,
+    small: Boolean = false,
+    onReplies: (() -> Unit)? = null,
+) {
+    val comment = item.comment
+    val unfolded = comment.id in comments.unfolded
+    val isTv = LocalIsTv.current
     val actions = LocalActions.current
-    val browser = LocalUriHandler.current
-    val linkColor = MaterialTheme.colorScheme.primary
-    val text = remember(html, linkColor) {
-        AnnotatedString.fromHtml(html, TextLinkStyles(SpanStyle(color = linkColor))) { link ->
-            val url = (link as? LinkAnnotation.Url)?.url ?: return@fromHtml
-            when (val target = YouTubeIds.parse(url)) {
-                is YouTubeIds.Link.Video ->
-                    if (target.id == playback.state.value.video?.id) playback.player.seekTo(target.startSec * 1000)
-                    else playback.play(Video(target.id, ""), startMs = target.startSec.takeIf { it > 0 }?.times(1000))
-                is YouTubeIds.Link.Channel -> actions.openChannel(target.id)
-                is YouTubeIds.Link.Playlist -> actions.openPlaylist(target.id)
-                // A link without any app to open it is not worth a crash.
-                null -> runCatching { browser.openUri(url) }
+    val channelLabel = stringResource(R.string.go_to_channel)
+    // A remote finds the channel in the menu.
+    val opensChannel = if (isTv || comment.authorId.isEmpty()) Modifier
+    else Modifier.clickable(onClickLabel = channelLabel, role = Role.Button) { actions.openChannel(comment.authorId) }
+    var isCut by remember { mutableStateOf(false) }
+    var showMenu by remember { mutableStateOf(false) }
+    val openReplies = onReplies?.takeIf { item.replies != null && comment.replyCount > 0 }
+
+    if (showMenu) CommentMenu(item, comments, openReplies) { showMenu = false }
+    Row(
+        modifier.fillMaxWidth().cardClickable(RoundedCornerShape(8.dp), onLongClick = { showMenu = true }) {
+            when {
+                isCut && !unfolded -> comments.unfolded += comment.id
+                openReplies != null -> openReplies()
+                // The links in a text cannot be reached with a remote, the menu has them too.
+                isTv -> showMenu = true
+            }
+        },
+    ) {
+        // All of the space around the picture belongs to it, so it is easy to hit.
+        Box(opensChannel.padding(start = 16.dp, top = 10.dp, end = 12.dp, bottom = 12.dp)) {
+            Avatar(comment.authorAvatar, if (small) 24.dp else 32.dp, name = comment.author.removePrefix("@"))
+        }
+        Column(Modifier.weight(1f).padding(end = if (isTv) 16.dp else 0.dp, bottom = 10.dp), Arrangement.spacedBy(4.dp)) {
+            if (comment.pinned) {
+                SmallMark(Icons.Filled.PushPin, stringResource(R.string.comment_pinned), Modifier.padding(top = 10.dp))
+            }
+            CommentAuthor(comment, item.age, opensChannel.padding(top = if (comment.pinned) 0.dp else 10.dp))
+            Text(
+                item.text.withLinkColor(),
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = if (unfolded) Int.MAX_VALUE else FOLDED_LINES,
+                overflow = TextOverflow.Ellipsis,
+                onTextLayout = { isCut = it.hasVisualOverflow },
+            )
+            if (isCut && !unfolded) Text(stringResource(R.string.watch_read_more), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            CommentMarks(comment)
+            if (openReplies != null) {
+                Text(
+                    pluralStringResource(R.plurals.replies, comment.replyCount, comment.replyCount) +
+                        if (comment.creatorReplied) " · " + stringResource(R.string.watch_creator_replied) else "",
+                    Modifier.padding(top = 4.dp),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+        if (!isTv) {
+            IconButton({ showMenu = true }, Modifier.focusProperties { canFocus = false }) {
+                Icon(Icons.Filled.MoreVert, stringResource(R.string.more_options), Modifier.size(18.dp), MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
-    Text(text, modifier, style = MaterialTheme.typography.bodyMedium)
 }
 
-private const val LIVE_CHAT_INTERVAL_MS = 4_000L
+@Composable
+private fun CommentAuthor(comment: Comment, age: String?, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            comment.author,
+            Modifier.weight(1f, fill = false).then(
+                if (comment.byUploader) Modifier.background(colors.surfaceVariant, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp) else Modifier,
+            ),
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (comment.byUploader) FontWeight.Bold else null,
+            color = if (comment.byUploader) colors.onSurface else colors.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        if (comment.verified) Icon(Icons.Filled.CheckCircle, stringResource(R.string.verified), Modifier.size(12.dp), colors.onSurfaceVariant)
+        val edited = if (comment.edited) stringResource(R.string.watch_edited) else null
+        Text(
+            listOfNotNull(age, edited).joinToString(" · "),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun CommentMarks(comment: Comment) {
+    if (comment.likes == null && !comment.hearted) return
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (comment.likes != null) {
+            SmallMark(Icons.Outlined.ThumbUp, comment.likes, label = pluralStringResource(R.plurals.watch_likes, if (comment.likes == "1") 1 else 2))
+        }
+        if (comment.hearted) SmallMark(Icons.Filled.Favorite, stringResource(R.string.watch_hearted))
+    }
+}
+
+/** @param label says what [text] means where the icon cannot be seen */
+@Composable
+private fun SmallMark(icon: ImageVector, text: String, modifier: Modifier = Modifier, label: String? = null) {
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(icon, label, Modifier.size(14.dp), color)
+        Text(text, style = MaterialTheme.typography.bodySmall, color = color)
+    }
+}
+
+@Composable
+private fun CommentMenu(item: CommentItem, comments: CommentLists, onReplies: (() -> Unit)?, onDismiss: () -> Unit) {
+    val comment = item.comment
+    val actions = LocalActions.current
+    val links = LocalUriHandler.current
+    val context = LocalContext.current
+    val copy = rememberCopy()
+    val isTv = LocalIsTv.current
+    val url = comments.link(comment)
+    fun done(action: () -> Unit): () -> Unit = {
+        onDismiss()
+        action()
+    }
+    AppSheet(onDismiss, comment.author) {
+        if (isTv) {
+            if (onReplies != null) ChoiceRow(stringResource(R.string.watch_show_replies), done(onReplies), icon = Icons.AutoMirrored.Outlined.Comment)
+            item.text.jumps(comments.videoId).take(MAX_JUMPS).forEach { at ->
+                val moment = "${comments.page}&t=${at / 1000}"
+                ChoiceRow(stringResource(R.string.watch_go_to, formatMillis(at)), done { links.openUri(moment) }, icon = Icons.Outlined.PlayCircle)
+            }
+        } else {
+            ChoiceRow(stringResource(R.string.watch_copy_text), done { copy(item.text.text) }, icon = Icons.Outlined.ContentCopy)
+            ChoiceRow(stringResource(R.string.share), done { shareLink(context, comment.author, url) }, icon = Icons.Outlined.Share)
+        }
+        if (comment.authorId.isNotEmpty()) {
+            ChoiceRow(stringResource(R.string.go_to_channel), done { actions.openChannel(comment.authorId) }, icon = Icons.Outlined.AccountCircle)
+        }
+        val browser = remember(url) { browserIntent(context, url) }
+        if (browser != null && !isTv) {
+            ChoiceRow(
+                stringResource(R.string.watch_answer_in_browser),
+                done { runCatching { context.startActivity(browser) } },
+                icon = Icons.AutoMirrored.Filled.OpenInNew,
+            )
+        }
+    }
+}
+
+/** The number of comments and the first one, as the way to all of them. */
+@Composable
+internal fun CommentsCard(first: CommentItem?, count: Long, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    PageCard(stringResource(R.string.comments), count.takeIf { it >= 0 }?.let { formatCount(it) }, onOpen, modifier) {
+        Row(Modifier.heightIn(min = 36.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            when {
+                first != null -> {
+                    Avatar(first.comment.authorAvatar, 24.dp, name = first.comment.author.removePrefix("@"))
+                    Text(first.text.text, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+                count == 0L -> CardHint(stringResource(R.string.watch_no_comments))
+                else -> CardHint(stringResource(R.string.watch_read_comments))
+            }
+        }
+    }
+}
+
+/** A box on the page of a video that opens a panel. */
+@Composable
+internal fun PageCard(title: String, detail: String?, onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier.fillMaxWidth().background(colors.surfaceVariant.copy(alpha = 0.6f), RoundedCornerShape(12.dp))
+            .cardClickable(RoundedCornerShape(12.dp), onClick = onClick).padding(12.dp),
+        Arrangement.spacedBy(6.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = colors.onSurface)
+            if (detail != null) Text(detail, style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
+        }
+        content()
+    }
+}
+
+@Composable
+internal fun CardHint(text: String) =
+    Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+private const val FOLDED_LINES = 4
+
+/** More would fill the menu. */
+private const val MAX_JUMPS = 5

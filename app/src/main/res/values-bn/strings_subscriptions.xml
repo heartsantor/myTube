@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="subscribe">সাবস্ক্রাইব</string>
+    <string name="subscribed">সাবস্ক্রাইবড</string>
+    <string name="unsubscribe">আনসাবস্ক্রাইব</string>
+    <string name="subscription_added">সাবস্ক্রাইব করা হয়েছে</string>
+    <string name="unsubscribed_from">%s আনসাবস্ক্রাইব করা হয়েছে</string>
+    <string name="no_group">কোনো গ্রুপে নেই</string>
+    <string name="new_group">নতুন গ্রুপ</string>
+    <string name="group_name">গ্রুপের নাম</string>
+
+    <string name="refresh">নতুন ভিডিও খুঁজুন</string>
+    <string name="subs_view_channel">চ্যানেল দেখুন</string>
+    <string name="subs_show_all">সব চ্যানেল দেখান</string>
+    <string name="subs_options">কী কী দেখাবে</string>
+    <string name="subs_hide_watched">দেখা ভিডিও লুকান</string>
+    <string name="subs_up_to_date">নতুন ভিডিও এ পর্যন্তই</string>
+    <string name="subs_coming_up">সামনে আসছে</string>
+    <string name="subs_none">কোনো চ্যানেল সাবস্ক্রাইব করলে তার নতুন ভিডিও এখানে আসবে।</string>
+    <string name="subs_find_channels">চ্যানেল খুঁজুন</string>
+    <string name="subs_import">YouTube বা NewPipe থেকে ইমপোর্ট করুন</string>
+    <string name="subs_empty">এখানে এখনও কোনো ভিডিও নেই।</string>
+    <string name="subs_filter_empty">এই মুহূর্তে এখানে কোনো ভিডিও নেই।</string>
+    <string name="subs_show_everything">সব ভিডিও দেখান</string>
+    <string name="subs_channel_empty">এই চ্যানেলে নতুন কোনো ভিডিও নেই।</string>
+    <string name="subs_all_watched">এখানকার সব ভিডিও আপনার দেখা।</string>
+    <string name="subs_show_watched">দেখা ভিডিও দেখান</string>
+    <plurals name="subs_channels_failed">
+        <item quantity="one">%dটি চ্যানেলের নতুন ভিডিও খোঁজা যায়নি</item>
+        <item quantity="other">%dটি চ্যানেলের নতুন ভিডিও খোঁজা যায়নি</item>
+    </plurals>
+
+    <string name="all_channels">সব চ্যানেল</string>
+    <string name="channels_search">আপনার চ্যানেলগুলোতে সার্চ করুন</string>
+    <string name="channels_by_name">নাম অনুযায়ী</string>
+    <string name="channels_by_upload">নতুন ভিডিও আগে</string>
+    <string name="channels_by_watched">বেশি দেখা আগে</string>
+    <string name="channels_not_found">এই নামে আপনার কোনো চ্যানেল নেই।</string>
+    <string name="channels_newest">শেষ ভিডিও %s</string>
+    <string name="channels_silent">এক বছরের বেশি সময় ধরে নতুন ভিডিও নেই</string>
+    <string name="channels_select">চ্যানেল বেছে নিন</string>
+    <string name="channels_put_into_group">গ্রুপে রাখুন</string>
+    <plurals name="channels_unsubscribed">
+        <item quantity="one">%dটি চ্যানেল আনসাবস্ক্রাইব করা হয়েছে</item>
+        <item quantity="other">%dটি চ্যানেল আনসাবস্ক্রাইব করা হয়েছে</item>
+    </plurals>
+    <string name="groups">গ্রুপ</string>
+    <string name="groups_edit">গ্রুপ এডিট করুন</string>
+    <string name="group_renamed">গ্রুপের নাম এখন “%s”</string>
+    <string name="group_deleted">“%s” গ্রুপ মুছে ফেলা হয়েছে। চ্যানেলগুলো আগের মতোই আছে।</string>
+    <plurals name="channel_count">
+        <item quantity="one">%dটি চ্যানেল</item>
+        <item quantity="other">%dটি চ্যানেল</item>
+    </plurals>
+</resources>

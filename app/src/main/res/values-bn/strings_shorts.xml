@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shorts_empty">কোনো শর্টস পাওয়া যায়নি</string>
+    <string name="shorts_no_more">আপাতত এগুলোই ছিল</string>
+    <string name="shorts_skipped">একটি শর্টস চলেনি, তাই স্কিপ হয়েছে</string>
+    <string name="shorts_error">এই শর্টস চলছে না</string>
+    <string name="shorts_next">পরের শর্টস</string>
+    <string name="shorts_previous">আগের শর্টস</string>
+    <string name="shorts_mute">সাউন্ড বন্ধ করুন</string>
+    <string name="shorts_unmute">সাউন্ড চালু করুন</string>
+    <string name="shorts_speed_locked">%s, নরমাল স্পিডে ফিরতে ট্যাপ করুন</string>
+    <string name="shorts_show_all">লেখা ও বাটন দেখান</string>
+    <string name="shorts_position">%2$s-এর মধ্যে %1$s</string>
+
+    <string name="shorts_play_next">নিজে থেকে পরেরটি চলবে</string>
+    <string name="shorts_play_next_about">না হলে শেষ হওয়ার পর একই শর্টস আবার চলবে</string>
+    <string name="shorts_clear_view">লেখা ও বাটন লুকান</string>
+    <string name="shorts_normal_player">সাধারণ প্লেয়ারে চালান</string>
+    <string name="shorts_quality_high_about">কমপক্ষে 720p, ডাটা বেশি খরচ হয়</string>
+    <string name="shorts_quality_saver_about">সর্বোচ্চ 360p</string>
+
+    <string name="shorts_break_title">এবার অন্য কিছু করা যাক</string>
+    <plurals name="shorts_break_text">
+        <item quantity="one">আজ আপনি %d মিনিট শর্টস দেখেছেন।</item>
+        <item quantity="other">আজ আপনি %d মিনিট শর্টস দেখেছেন।</item>
+    </plurals>
+    <string name="shorts_break_done_text">কাল আবার শর্টস দেখতে পারবেন। সেটিংসে গিয়ে সময়ের সীমা বদলাতে পারেন।</string>
+    <plurals name="shorts_break_more">
+        <item quantity="one">আরও %d মিনিট</item>
+        <item quantity="other">আরও %d মিনিট</item>
+    </plurals>
+    <string name="shorts_break_done">আজ এ পর্যন্তই</string>
+
+    <string name="shorts_hidden_text">আপনি পুরো অ্যাপে শর্টস বন্ধ রেখেছেন। চাইলে এখান থেকে আবার চালু করতে পারেন।</string>
+    <string name="shorts_hidden_show">আবার শর্টস দেখান</string>
+</resources>

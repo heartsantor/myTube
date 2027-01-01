@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Why something did not load -->
+    <string name="problem_offline">No connection. Check your internet and try again.</string>
+    <string name="problem_refused">YouTube does not answer right now because it got too many requests. Please wait a while and try again later.</string>
+    <string name="problem_gone">This is not available any more, or it is private.</string>
+    <string name="problem_other">This could not be loaded. Try again in a moment.</string>
+    <string name="go_back">Go back</string>
+
+    <!-- Mixes, and links to a video in a playlist -->
+    <string name="start_mix">Start mix</string>
+    <string name="no_mix">There is no mix for this video</string>
+    <string name="list_gone">The playlist of this video is private or does not exist any more</string>
+    <string name="list_not_loaded">The rest of the list did not load</string>
+
+    <!-- Links -->
+    <string name="link_not_known">myTube has no page for this link</string>
+
+    <!-- One post with its comments -->
+    <string name="post">Post</string>
+    <string name="post_comments_off">Comments are turned off for this post</string>
+    <string name="comments_search">Search in comments</string>
+    <plurals name="comments_searched">
+        <item quantity="one">Searched the %s comment loaded so far, without replies</item>
+        <item quantity="other">Searched the %s comments loaded so far, without replies</item>
+    </plurals>
+    <string name="comments_not_found">None of them has these words</string>
+
+    <!-- Topics for Home in own words -->
+    <string name="topic_add">Add topic</string>
+    <string name="topic_add_about">In your own words, for example street food or chess</string>
+    <string name="topic_example">What is it about?</string>
+    <string name="topic_add_to_home">Add to Home</string>
+    <string name="topic_remove">Remove %s from Home</string>
+    <string name="topic_added">%s is on Home now</string>
+    <string name="topic_removed">%s is not on Home any more</string>
+
+    <!-- Filters for what has been watched -->
+    <string name="filter_watched">Watched</string>
+    <string name="search_nothing_watched">You have not watched anything with these words</string>
+    <plurals name="filter_looked_through">
+        <item quantity="one">Looked through %s video so far</item>
+        <item quantity="other">Looked through %s videos so far</item>
+    </plurals>
+</resources>

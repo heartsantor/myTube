@@ -1,9 +1,12 @@
 package io.github.heartsantor.mytube.data.local
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Database
+import androidx.room.RenameColumn
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.AutoMigrationSpec
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
@@ -18,8 +21,15 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         SearchEntity::class,
         HiddenChannelEntity::class,
         SuggestionEntity::class,
+        RatingEntity::class,
+        WatchTimeEntity::class,
+        ChannelSettingsEntity::class,
+        NotInterestedEntity::class,
+        MomentEntity::class,
+        NotificationEntity::class,
     ],
-    version = 1,
+    version = 2,
+    autoMigrations = [AutoMigration(from = 1, to = 2, spec = AppDatabase.SeveralGroups::class)],
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun videos(): VideoDao
@@ -30,6 +40,17 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun searches(): SearchDao
     abstract fun hiddenChannels(): HiddenChannelDao
     abstract fun suggestions(): SuggestionDao
+    abstract fun ratings(): RatingDao
+    abstract fun watchTime(): WatchTimeDao
+    abstract fun channelSettings(): ChannelSettingsDao
+    abstract fun notInterested(): NotInterestedDao
+    abstract fun moments(): MomentDao
+    abstract fun notifications(): NotificationDao
+    abstract fun backup(): BackupDao
+
+    /** The name of a single group already is a list with one line. */
+    @RenameColumn(tableName = "subscriptions", fromColumnName = "groupName", toColumnName = "groupNames")
+    internal class SeveralGroups : AutoMigrationSpec
 
     companion object {
         fun create(context: Context): AppDatabase =

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_intro">Everything is stored on this device only. Save a backup before you change devices or delete the app.</string>
+    <string name="backup_create">Save a backup</string>
+    <string name="backup_create_about">One file with everything, including your settings</string>
+    <string name="backup_create_words">export, save, copy, new phone</string>
+    <string name="backup_restore">Restore a backup</string>
+    <string name="backup_restore_about">You choose what to bring back</string>
+    <string name="backup_restore_words">import, load, new phone</string>
+    <string name="backup_auto_words">automatic, schedule, folder, daily, weekly, monthly</string>
+    <string name="backup_folder">Folder for backups</string>
+    <string name="backup_folder_value">%1$s, last saved %2$s</string>
+    <string name="backup_folder_gone">This folder cannot be reached any more. Tap to choose another.</string>
+    <string name="backup_saved">Backup saved</string>
+
+    <string name="import_title">Move from YouTube or another app</string>
+    <string name="import_row">Import</string>
+    <string name="import_row_about">Subscriptions, playlists and history from YouTube, NewPipe, FreeTube and others</string>
+    <string name="import_words">google takeout, newpipe, tubular, freetube, libretube, opml, csv, subscriptions, playlists, history</string>
+    <string name="import_intro">Choose the file from YouTube or another app. What you already have here stays.</string>
+    <string name="import_choose">Choose a file</string>
+    <string name="import_choose_other">Choose another file</string>
+    <string name="import_youtube">How to get your file from YouTube</string>
+    <string name="import_step_1">Open takeout.google.com in a browser and sign in.</string>
+    <string name="import_step_2">Tap “Deselect all”, then tick only “YouTube and YouTube Music”.</string>
+    <string name="import_step_3">Tap “Multiple formats” and choose JSON instead of HTML for the history.</string>
+    <string name="import_step_4">Go on and create the export. Google sends you an email when it is ready. That can take a few minutes or some hours.</string>
+    <string name="import_step_5">Download the ZIP file to this device and choose it here. You do not need to unpack it.</string>
+    <string name="import_step">%1$d. %2$s</string>
+    <string name="import_open_takeout">Open takeout.google.com</string>
+    <string name="import_apps">From another app</string>
+    <string name="import_apps_text">Use the export in the settings of NewPipe, Tubular, LibreTube or FreeTube. From a feed reader, take the OPML file.</string>
+    <string name="import_reading">Reading the file. A large one can take a minute.</string>
+
+    <string name="import_problem_unknown">This file does not contain anything that can be imported.</string>
+    <string name="import_problem_empty">The file was recognized, but there is nothing from YouTube in it.</string>
+    <string name="import_problem_html">This is the history as a web page, which cannot be read. Create the export again and choose JSON for the history.</string>
+    <string name="import_problem_newer">This backup was made by a newer version of the app. Update the app first.</string>
+    <string name="import_problem_broken">This file is damaged or incomplete. Try to download or save it again.</string>
+
+    <string name="import_from_backup">Backup from %s</string>
+    <string name="import_from_old_backup">Backup</string>
+    <string name="import_from_takeout">File from YouTube</string>
+    <string name="import_from_app">File from %s</string>
+    <string name="import_from_opml">List of feeds</string>
+    <string name="import_from_links">List of links</string>
+    <string name="import_html_skipped">The watch history in this file is a web page and cannot be read. To bring it too, create the export again with JSON for the history.</string>
+    <string name="import_no_title">%s (title unknown)</string>
+    <string name="import_titles_follow">Google leaves out the titles of videos in playlists. The app asks YouTube for them, and they appear little by little.</string>
+
+    <string name="part_history">Watch history</string>
+    <string name="part_ratings">Likes and dislikes</string>
+    <string name="part_hidden">Hidden channels and videos</string>
+    <string name="part_searches">Searches</string>
+    <string name="part_settings_about">Takes the place of your present settings</string>
+    <string name="part_history_limited">%1$s, the newest of %2$s entries</string>
+    <plurals name="count_channels">
+        <item quantity="one">%s channel</item>
+        <item quantity="other">%s channels</item>
+    </plurals>
+    <plurals name="count_playlists">
+        <item quantity="one">%s playlist</item>
+        <item quantity="other">%s playlists</item>
+    </plurals>
+    <plurals name="count_watched">
+        <item quantity="one">%s watched video</item>
+        <item quantity="other">%s watched videos</item>
+    </plurals>
+    <plurals name="count_ratings">
+        <item quantity="one">%s rated video</item>
+        <item quantity="other">%s rated videos</item>
+    </plurals>
+    <plurals name="count_moments">
+        <item quantity="one">%s saved moment</item>
+        <item quantity="other">%s saved moments</item>
+    </plurals>
+    <plurals name="count_hidden">
+        <item quantity="one">%s hidden channel or video</item>
+        <item quantity="other">%s hidden channels and videos</item>
+    </plurals>
+    <plurals name="count_searches">
+        <item quantity="one">%s search</item>
+        <item quantity="other">%s searches</item>
+    </plurals>
+
+    <string name="restore_how">What about the things that are here?</string>
+    <string name="restore_merge">Keep what is here</string>
+    <string name="restore_merge_about">Adds what is missing. Nothing gets lost.</string>
+    <string name="restore_replace">Replace what is here</string>
+    <string name="restore_replace_about">Deletes what you ticked on this device first</string>
+    <string name="restore_replace_confirm">What you ticked is deleted on this device and replaced by the backup. This cannot be undone.</string>
+    <string name="restore_replace_button">Replace</string>
+    <string name="restore_button">Restore</string>
+    <string name="import_done">Added: %s</string>
+    <string name="import_nothing_new">Everything in this file was here already</string>
+
+    <string name="export_title">Use in other apps</string>
+    <string name="export_subscriptions">Export subscriptions</string>
+    <string name="export_subscriptions_about">As a file for NewPipe, LibreTube or a feed reader</string>
+    <string name="export_subscriptions_words">opml, newpipe, save channels, share</string>
+    <string name="export_newpipe">For NewPipe and similar apps</string>
+    <string name="export_opml">For feed readers (OPML)</string>
+    <string name="export_playlist">Export a playlist</string>
+    <string name="export_playlist_about">As a text with links or as a table</string>
+    <string name="export_playlist_words">csv, text, spreadsheet, links, share</string>
+    <string name="export_playlist_none">None of your playlists has a video yet.</string>
+    <string name="export_text">Text</string>
+    <string name="export_text_about">Titles and links, to read or send to somebody</string>
+    <string name="export_csv">Table</string>
+    <string name="export_csv_about">CSV file for a spreadsheet or another app</string>
+    <string name="export_done">File saved</string>
+    <string name="file_failed">That did not work. The file could not be used.</string>
+    <string name="no_file_picker">This device has no app for choosing files.</string>
+</resources>

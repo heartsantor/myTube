@@ -1,135 +1,147 @@
 package io.github.heartsantor.mytube.data.backup
 
+import android.content.Context
+import android.net.Uri
+import android.provider.OpenableColumns
 import androidx.room.withTransaction
 import io.github.heartsantor.mytube.data.local.AppDatabase
-import io.github.heartsantor.mytube.data.local.HiddenChannelEntity
-import io.github.heartsantor.mytube.data.local.HistoryEntity
-import io.github.heartsantor.mytube.data.local.PlaylistEntity
-import io.github.heartsantor.mytube.data.local.PlaylistItemEntity
-import io.github.heartsantor.mytube.data.local.SavedPlaylistEntity
-import io.github.heartsantor.mytube.data.local.SearchEntity
-import io.github.heartsantor.mytube.data.local.SubscriptionEntity
-import io.github.heartsantor.mytube.data.local.VideoEntity
-import io.github.heartsantor.mytube.data.settings.Settings
+import io.github.heartsantor.mytube.data.local.toModel
 import io.github.heartsantor.mytube.data.settings.SettingsStore
-import io.github.heartsantor.mytube.model.YouTubeIds
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
+import java.io.FileNotFoundException
+import java.io.FilterInputStream
 import java.io.InputStream
 import java.io.OutputStream
+import java.util.concurrent.TimeUnit
 
-@Serializable
-data class Backup(
-    val version: Int = 1,
-    val settings: Settings = Settings(),
-    val videos: List<VideoEntity> = emptyList(),
-    val history: List<HistoryEntity> = emptyList(),
-    val subscriptions: List<SubscriptionEntity> = emptyList(),
-    val playlists: List<PlaylistEntity> = emptyList(),
-    val playlistItems: List<PlaylistItemEntity> = emptyList(),
-    val savedPlaylists: List<SavedPlaylistEntity> = emptyList(),
-    val searches: List<SearchEntity> = emptyList(),
-    val hiddenChannels: List<HiddenChannelEntity> = emptyList(),
-)
+/** Writes the library to files and brings files of this and other apps into it. */
+class BackupManager(private val context: Context, private val db: AppDatabase, private val settings: SettingsStore) {
 
-/** Writes the whole library to one JSON file and reads it back. */
-class BackupManager(private val db: AppDatabase, private val settings: SettingsStore) {
-
-    suspend fun export(out: OutputStream) = withContext(Dispatchers.IO) {
-        val backup = db.withTransaction {
-            val history = db.history().all()
-            val items = db.playlists().allItems()
-            val referenced = (history.map { it.videoId } + items.map { it.videoId }).toSet()
-            Backup(
-                settings = settings.current,
-                videos = db.videos().all().filter { it.id in referenced },
-                history = history,
-                subscriptions = db.subscriptions().all(),
-                playlists = db.playlists().all(),
-                playlistItems = items,
-                savedPlaylists = db.playlists().allSaved(),
-                searches = db.searches().all(),
-                hiddenChannels = db.hiddenChannels().all(),
-            )
-        }
-        out.use { it.write(json.encodeToString(backup).toByteArray()) }
+    suspend fun export(to: Uri) = withContext(Dispatchers.IO) {
+        val backup = snapshot().withNeededVideos().copy(createdAt = System.currentTimeMillis())
+        write(to) { Backup.write(backup, it) }
     }
 
-    /** Merges the file into what is already there; nothing is deleted. */
-    suspend fun restore(input: InputStream) = withContext(Dispatchers.IO) {
-        val backup = json.decodeFromString<Backup>(input.use { it.readBytes().decodeToString() })
-        require(backup.version <= Backup().version) { "Made by a newer version of the app" }
-        db.withTransaction {
-            db.videos().upsert(backup.videos)
-            db.history().upsert(backup.history)
-            db.subscriptions().upsert(backup.subscriptions)
-            restorePlaylists(backup)
-            db.playlists().save(backup.savedPlaylists)
-            db.searches().upsert(backup.searches)
-            db.hiddenChannels().upsert(backup.hiddenChannels)
-        }
-        settings.update { backup.settings }
+    suspend fun exportSubscriptions(to: Uri, format: ChannelFormat) = withContext(Dispatchers.IO) {
+        val text = format.write(db.subscriptions().all().sortedBy { it.name.lowercase() })
+        write(to) { it.write(text.toByteArray()) }
+    }
+
+    suspend fun exportPlaylist(to: Uri, id: Long, name: String, format: VideoFormat) = withContext(Dispatchers.IO) {
+        val addedAt = db.playlists().observeItems(id).first().associate { it.videoId to it.addedAt }
+        val text = format.write(name, db.playlists().observeVideos(id).first().map { ListedVideo(it.toModel(), addedAt[it.id] ?: 0) })
+        write(to) { it.write(text.toByteArray()) }
+    }
+
+    /** Only called when the content is ready, because opening the file already deletes what was in it. */
+    private fun write(to: Uri, content: (OutputStream) -> Unit) {
+        // "wt" also shortens an existing file; plain "w" can leave old content at the end.
+        val file = context.contentResolver.openOutputStream(to, "wt") ?: throw FileNotFoundException()
+        file.buffered().use(content)
+    }
+
+    /** @throws ImportException when nothing in the file can be used */
+    suspend fun read(from: Uri): ImportFile = withContext(Dispatchers.IO) {
+        val resolver = context.contentResolver
+        // Playlists from Google Takeout are named after their file.
+        val name = resolver.query(from, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+            ?.use { if (it.moveToFirst()) it.getString(0) else null }.orEmpty()
+        val input = resolver.openInputStream(from) ?: throw FileNotFoundException()
+        WhileActive(input, coroutineContext.job).use { Importer(context.cacheDir).read(it, name) }
     }
 
     /**
-     * Playlist ids are only unique on one device, so lists are matched by name instead. Otherwise a
-     * backup from another device could rename and mix up the playlists that are already here.
+     * Brings the chosen parts of a file into the library.
+     *
+     * @param replace deletes those parts here first; otherwise nothing that is here gets lost
+     * @return what has really changed
      */
-    private suspend fun restorePlaylists(backup: Backup) {
-        val dao = db.playlists()
-        val existing = dao.all()
-        backup.playlists.forEach { playlist ->
-            val builtIn = playlist.id == PlaylistEntity.WATCH_LATER_ID || playlist.id == PlaylistEntity.FAVORITES_ID
-            val target = when {
-                builtIn -> playlist.id
-                else -> existing.find { it.id > PlaylistEntity.FAVORITES_ID && it.name == playlist.name }?.id
-                    ?: dao.create(playlist.copy(id = 0))
-            }
-            dao.append(target, backup.playlistItems.filter { it.playlistId == playlist.id }.sortedBy { it.position }.map { it.videoId })
+    suspend fun restore(file: Backup, parts: Set<BackupPart>, replace: Boolean = false): Backup = withContext(Dispatchers.IO) {
+        val chosen = file.only(parts).let { chosen ->
+            // Older entries would only be there until the next start of the app.
+            val days = (chosen.settings ?: settings.current).keepHistoryDays
+            if (days > 0) chosen.watchedSince(System.currentTimeMillis() - TimeUnit.DAYS.toMillis(days.toLong())) else chosen
         }
+        val changes = db.withTransaction {
+            if (replace) parts.forEach { clear(it) }
+            val mine = snapshot().run { if (replace) copy(settings = null) else this }
+            (mine + chosen - mine).also { insert(it) }
+        }
+        changes.settings?.let { new -> settings.update { new } }
+        if (changes.videos.any { it.lacksTitle }) TitleLookup.start(context)
+        changes
     }
 
-    /** Returns how many channels the file held. */
-    suspend fun importSubscriptions(input: InputStream): Int = withContext(Dispatchers.IO) {
-        val channels = parseSubscriptions(input.use { it.readBytes().decodeToString() })
-        db.subscriptions().insertMissing(channels)
-        channels.size
+    private suspend fun snapshot(): Backup = db.withTransaction {
+        Backup(
+            settings = settings.current,
+            videos = db.videos().all(),
+            history = db.history().all(),
+            subscriptions = db.subscriptions().all(),
+            playlists = db.playlists().all(),
+            playlistItems = db.playlists().allItems(),
+            savedPlaylists = db.playlists().allSaved(),
+            searches = db.searches().all(),
+            hiddenChannels = db.hiddenChannels().all(),
+            ratings = db.ratings().all(),
+            watchTime = db.watchTime().all(),
+            channelSettings = db.channelSettings().all(),
+            notInterested = db.notInterested().all(),
+            moments = db.moments().all(),
+            suggestions = db.backup().suggestions(),
+        )
     }
 
-    companion object {
-        private val json = Json {
-            ignoreUnknownKeys = true
-            coerceInputValues = true
-            encodeDefaults = true
+    private suspend fun insert(changes: Backup) {
+        db.videos().upsert(changes.videos)
+        db.history().upsert(changes.history)
+        db.subscriptions().upsert(changes.subscriptions)
+        db.backup().upsertPlaylists(changes.playlists)
+        db.backup().upsertItems(changes.playlistItems)
+        db.playlists().save(changes.savedPlaylists)
+        db.searches().upsert(changes.searches)
+        db.hiddenChannels().upsert(changes.hiddenChannels)
+        db.ratings().upsert(changes.ratings)
+        db.watchTime().upsert(changes.watchTime)
+        db.channelSettings().upsert(changes.channelSettings)
+        db.notInterested().upsert(changes.notInterested)
+        db.moments().upsert(changes.moments)
+        db.suggestions().upsert(changes.suggestions)
+    }
+
+    private suspend fun clear(part: BackupPart) = when (part) {
+        BackupPart.SUBSCRIPTIONS -> db.backup().clearSubscriptions()
+        BackupPart.PLAYLISTS -> db.backup().clearPlaylists()
+        BackupPart.HISTORY -> {
+            db.history().clear()
+            db.watchTime().clear()
+            db.suggestions().clear()
         }
-
-        /** Accepts the subscriptions.csv from Google Takeout and NewPipe's subscription export. */
-        internal fun parseSubscriptions(text: String, now: Long = System.currentTimeMillis()): List<SubscriptionEntity> {
-            val rows = if (text.trimStart().startsWith("{")) fromNewPipe(text) else fromTakeout(text)
-            return rows.filter { (id, _) -> id.startsWith("UC") }
-                .distinctBy { it.first }
-                .map { (id, name) -> SubscriptionEntity(id, name, avatar = null, subscribedAt = now) }
+        BackupPart.RATINGS -> db.backup().clearRatings()
+        BackupPart.MOMENTS -> db.backup().clearMoments()
+        BackupPart.HIDDEN -> {
+            db.backup().clearHiddenChannels()
+            db.notInterested().clear()
         }
+        BackupPart.SEARCHES -> db.searches().clear()
+        BackupPart.SETTINGS -> db.backup().clearChannelSettings()
+    }
 
-        private fun fromTakeout(csv: String): List<Pair<String, String>> = csv.lineSequence().mapNotNull { line ->
-            // Channel id, channel URL, channel title. Only the title can contain commas.
-            val columns = line.trim().split(',', limit = 3)
-            if (columns.size < 3) null
-            else columns[0] to columns[2].removeSurrounding("\"").replace("\"\"", "\"")
-        }.toList()
+    /** Videos that came from a file without their titles. */
+    suspend fun untitled(): List<String> = db.backup().untitled(LINK_TITLE)
 
-        private fun fromNewPipe(text: String): List<Pair<String, String>> =
-            json.parseToJsonElement(text).jsonObject["subscriptions"]?.jsonArray.orEmpty().mapNotNull {
-                val entry = it.jsonObject
-                val url = entry["url"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
-                val name = entry["name"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
-                YouTubeIds.channelIdFromUrl(url) to name
-            }
+    suspend fun setTitle(id: String, title: String, channelName: String) = db.backup().setTitle(id, title, channelName)
+}
+
+/** Stops reading a large file as soon as nobody waits for it any more. */
+private class WhileActive(file: InputStream, private val job: Job) : FilterInputStream(file) {
+    override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+        job.ensureActive()
+        return super.read(buffer, offset, length)
     }
 }

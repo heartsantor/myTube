@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The page below the video -->
+    <string name="watch_more">…more</string>
+    <string name="watch_listen">Listen</string>
+    <string name="watch_moment">Moment</string>
+    <string name="watch_hide">Hide</string>
+    <string name="watch_hide_about">What do you not want to see?</string>
+    <string name="watch_from_channel">From this channel</string>
+    <string name="watch_next">Next: %s</string>
+
+    <!-- Sharing -->
+    <string name="watch_share_from">Start at %s</string>
+    <string name="watch_copy_link">Copy link</string>
+    <string name="watch_other_apps">Other apps</string>
+    <string name="watch_copy_text">Copy text</string>
+    <string name="watch_copied">Copied</string>
+    <string name="watch_copy_failed">This could not be copied</string>
+
+    <!-- Moments -->
+    <string name="watch_moment_at">Moment at %s</string>
+    <string name="watch_moment_save">Save this moment</string>
+    <string name="watch_moment_save_note">Save with a note</string>
+    <string name="watch_moment_saved">Saved at %s</string>
+    <string name="watch_moments_before">Saved in this video</string>
+
+    <!-- Description -->
+    <string name="watch_original_title">Original title: %s</string>
+    <string name="watch_no_description">The description could not be loaded.</string>
+    <string name="watch_published">Published</string>
+    <plurals name="watch_likes">
+        <item quantity="one">Like</item>
+        <item quantity="other">Likes</item>
+    </plurals>
+    <plurals name="watch_views">
+        <item quantity="one">View</item>
+        <item quantity="other">Views</item>
+    </plurals>
+    <plurals name="watch_viewers">
+        <item quantity="one">Watching now</item>
+        <item quantity="other">Watching now</item>
+    </plurals>
+
+    <!-- Comments -->
+    <string name="watch_comments_top">Top</string>
+    <string name="watch_comments_newest">Newest</string>
+    <string name="watch_read_comments">Read the comments</string>
+    <string name="watch_no_comments">No comments yet</string>
+    <string name="watch_read_more">Read more</string>
+    <string name="watch_edited">edited</string>
+    <string name="watch_hearted">Liked by the creator</string>
+    <string name="watch_creator_replied">the creator replied</string>
+    <string name="watch_replies">Replies</string>
+    <string name="watch_show_replies">Show replies</string>
+    <string name="watch_go_to">Go to %s</string>
+    <string name="watch_answer_in_browser">Open in browser to reply</string>
+
+    <!-- Chat -->
+    <string name="watch_chat_about">Read along while the stream is running</string>
+    <string name="watch_chat_replay">Chat replay</string>
+    <string name="chat_top">Top messages</string>
+    <string name="chat_all">All messages</string>
+    <string name="watch_chat_replay_about">What people wrote during the stream</string>
+    <string name="watch_chat_quiet">Nobody has written anything yet</string>
+    <string name="watch_chat_over">The chat is over</string>
+    <string name="watch_chat_lost">The chat could not be loaded.</string>
+    <string name="watch_new_messages">New messages</string>
+    <string name="watch_moderator">Moderator</string>
+    <string name="watch_member">Member</string>
+
+    <!-- Transcript -->
+    <string name="watch_transcript">Transcript</string>
+    <string name="watch_transcript_language">Language</string>
+    <string name="watch_automatic_captions">%s (automatic)</string>
+    <string name="watch_search_transcript">Search what is said</string>
+    <string name="watch_not_said">Nobody says that in this video</string>
+    <string name="watch_transcript_not_now">There is no transcript for this video at the moment. Try again later.</string>
+    <string name="watch_follow_video">Follow the video</string>
+
+    <!-- Queue -->
+    <string name="watch_queue_position">%1$d / %2$d</string>
+    <string name="watch_autoplay_about">When the queue ends, a similar video follows</string>
+    <string name="watch_queue_remove">Remove from queue</string>
+    <string name="watch_queue_removed">Removed from the queue</string>
+    <string name="watch_queue_shuffled">Shuffled</string>
+    <string name="watch_queue_cleared">Queue cleared</string>
+</resources>

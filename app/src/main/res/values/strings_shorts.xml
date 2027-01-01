@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Page -->
+    <string name="shorts_empty">No Shorts found</string>
+    <string name="shorts_no_more">That was all for now</string>
+    <string name="shorts_skipped">Skipped a Short that does not play</string>
+    <string name="shorts_error">This Short does not play</string>
+    <string name="shorts_next">Next Short</string>
+    <string name="shorts_previous">Previous Short</string>
+    <string name="shorts_mute">Turn sound off</string>
+    <string name="shorts_unmute">Turn sound on</string>
+    <string name="shorts_speed_locked">%s, tap to play normally</string>
+    <string name="shorts_show_all">Show texts and buttons</string>
+    <string name="shorts_position">%1$s of %2$s</string>
+
+    <!-- More -->
+    <string name="shorts_play_next">Go on to the next one</string>
+    <string name="shorts_play_next_about">Otherwise a Short starts again when it is over</string>
+    <string name="shorts_clear_view">Hide texts and buttons</string>
+    <string name="shorts_normal_player">Play in the normal player</string>
+    <string name="shorts_quality_high_about">At least 720p, uses more data</string>
+    <string name="shorts_quality_saver_about">At most 360p</string>
+
+    <!-- Time limit -->
+    <string name="shorts_break_title">Time for something else</string>
+    <plurals name="shorts_break_text">
+        <item quantity="one">You have watched Shorts for %d minute today.</item>
+        <item quantity="other">You have watched Shorts for %d minutes today.</item>
+    </plurals>
+    <string name="shorts_break_done_text">Shorts are back tomorrow. You can change the limit in Settings.</string>
+    <plurals name="shorts_break_more">
+        <item quantity="one">%d more minute</item>
+        <item quantity="other">%d more minutes</item>
+    </plurals>
+    <string name="shorts_break_done">Done for today</string>
+
+    <!-- Switched off -->
+    <string name="shorts_hidden_text">You have switched them off everywhere in the app. Here they can come back.</string>
+    <string name="shorts_hidden_show">Show Shorts again</string>
+</resources>

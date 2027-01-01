@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Why a video does not play -->
+    <string name="error_members">Only members of this channel can watch this video.</string>
+    <string name="error_kids">This video does not play without an account. That is usually so for videos made for kids.</string>
+    <string name="error_upcoming">This video has not started yet.</string>
+
+    <!-- Buttons in the notification and on the lock screen -->
+    <string name="media_back_10">Back 10 seconds</string>
+    <string name="media_forward_10">Forward 10 seconds</string>
+</resources>

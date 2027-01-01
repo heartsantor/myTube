@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The page "You" -->
+    <string name="welcome_title">Your videos come together here</string>
+    <string name="welcome_text">What you watch, like and save appears on this page. It stays on this device, and you need no account.</string>
+    <string name="find_video">Find a video</string>
+    <string name="view_all">View all</string>
+    <string name="incognito">Incognito</string>
+    <string name="incognito_on">Incognito is on</string>
+    <string name="incognito_about">As long as this is on, nothing you watch or search for is saved. It ends when the app is closed.</string>
+    <plurals name="unwatched">
+        <item quantity="one">%d not watched yet</item>
+        <item quantity="other">%d not watched yet</item>
+    </plurals>
+    <string name="all_watched">All watched</string>
+    <plurals name="moment_count">
+        <item quantity="one">%d moment</item>
+        <item quantity="other">%d moments</item>
+    </plurals>
+    <string name="watched_today">%s today</string>
+
+    <!-- History -->
+    <string name="history_paused">History is paused. What you watch now is not added.</string>
+    <string name="history_incognito">Incognito is on. What you watch now is not added.</string>
+    <string name="turn_on">Turn on</string>
+    <string name="turn_off">Turn off</string>
+    <string name="go_to_date">Go to a date</string>
+    <string name="pause_history">Pause history</string>
+    <string name="turn_history_on">Turn history on again</string>
+    <string name="history_now_paused">History is paused</string>
+    <string name="history_now_on">History is on</string>
+    <string name="history_deleted">History deleted</string>
+    <string name="nothing_watched_then">Nothing was watched in that time</string>
+    <plurals name="removed_from_history">
+        <item quantity="one">Removed from history</item>
+        <item quantity="other">%d videos removed from history</item>
+    </plurals>
+    <string name="delete_automatically">Delete history automatically</string>
+    <string name="never">Never</string>
+    <plurals name="after_months">
+        <item quantity="one">After %d month</item>
+        <item quantity="other">After %d months</item>
+    </plurals>
+    <string name="history_kept">History stays until you delete it</string>
+    <plurals name="history_kept_for">
+        <item quantity="one">Videos leave your history after %d month</item>
+        <item quantity="other">Videos leave your history after %d months</item>
+    </plurals>
+    <plurals name="keep_history_confirm">
+        <item quantity="one">%d video in your history is older than that. It is deleted now, which cannot be undone.</item>
+        <item quantity="other">%d videos in your history are older than that. They are deleted now, which cannot be undone.</item>
+    </plurals>
+
+    <!-- Liked videos -->
+    <string name="liked_empty">Tap the thumb below a video you like, and you find it again here.</string>
+    <string name="remove_like">Remove like</string>
+    <string name="like_removed">Like removed</string>
+
+    <!-- Saved moments -->
+    <string name="moments_empty">Save a moment while you watch a video, and you can jump back to it from here.</string>
+    <string name="play_from">Play from %s</string>
+    <string name="note">Note</string>
+    <string name="note_hint">What happens here?</string>
+    <string name="add_note">Add a note</string>
+    <string name="edit_note">Edit note</string>
+    <string name="share_from_here">Share from this moment</string>
+    <string name="moment_deleted">Moment deleted</string>
+</resources>

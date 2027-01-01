@@ -25,4 +25,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "myTube"
-include(":app")
+include(":app", ":benchmark")

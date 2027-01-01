@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same texts for somebody with a remote, who cannot tap anything. -->
+<resources>
+    <string name="incognito_about">What you watch and search now is not remembered. Press OK again to turn it off. It also ends when you close the app.</string>
+    <string name="liked_empty">Choose the thumb while you watch a video you like, and you find it again here.</string>
+    <string name="repeat_part_about">Play to where the part begins and choose “From here”, then to its end and choose “To here”.</string>
+    <string name="setting_still_watching_about">Pauses after a long time without a key being pressed, so nothing plays all night</string>
+    <string name="backup_folder_gone">This folder cannot be reached any more. Press OK to choose another.</string>
+    <string name="previews_about">The video you stop at moves without sound.</string>
+</resources>

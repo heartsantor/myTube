@@ -1,5 +1,6 @@
 package io.github.heartsantor.mytube.player
 
+import io.github.heartsantor.mytube.data.remote.PlayerStreams
 import org.schabi.newpipe.extractor.services.youtube.ItagItem
 import org.schabi.newpipe.extractor.stream.AudioStream
 import org.schabi.newpipe.extractor.stream.AudioTrackType
@@ -18,13 +19,21 @@ sealed interface PlaybackSource {
 
 object StreamSources {
 
-    fun from(info: StreamInfo): PlaybackSource? {
+    /** @param joined rather the one stream with picture and sound than separate ones */
+    fun from(streams: PlayerStreams, joined: Boolean = false): PlaybackSource? {
+        val hls = streams.hlsUrl?.let(PlaybackSource::Hls)
+        if (streams.isLive || streams.video.isEmpty() || streams.audio.isEmpty() || (joined && hls != null)) return hls
+        return PlaybackSource.Dash(DashManifest.build(streams.video, streams.audio, streams.subtitles, streams.durationSec))
+    }
+
+    fun from(info: StreamInfo, joined: Boolean = false): PlaybackSource? {
         val live = info.streamType == StreamType.LIVE_STREAM || info.streamType == StreamType.AUDIO_LIVE_STREAM
         val hls = info.hlsUrl?.takeIf(String::isNotEmpty)?.let(PlaybackSource::Hls)
         if (live) {
             return hls ?: info.dashMpdUrl?.takeIf(String::isNotEmpty)?.let(PlaybackSource::DashUrl)
         }
-        return adaptive(info)
+        return hls?.takeIf { joined }
+            ?: adaptive(info)
             ?: hls
             ?: info.videoStreams.filter { it.isUrl }.maxByOrNull { it.height }
                 ?.let { PlaybackSource.Progressive(it.content) }

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_title">আপনার সব ভিডিও থাকবে এখানে</string>
+    <string name="welcome_text">যা দেখবেন, লাইক করবেন আর সেভ করবেন, সবই এই পেজে পাবেন। সব এই ডিভাইসেই থাকে, কোনো অ্যাকাউন্ট লাগে না।</string>
+    <string name="find_video">ভিডিও খুঁজুন</string>
+    <string name="view_all">সব দেখুন</string>
+    <string name="incognito">ইনকগনিটো</string>
+    <string name="incognito_on">ইনকগনিটো চালু আছে</string>
+    <string name="incognito_about">এটি চালু থাকলে আপনি যা দেখেন বা সার্চ করেন, কিছুই সেভ হয় না। অ্যাপ বন্ধ করলে এটিও বন্ধ হয়ে যায়।</string>
+    <plurals name="unwatched">
+        <item quantity="one">%dটি এখনও দেখা হয়নি</item>
+        <item quantity="other">%dটি এখনও দেখা হয়নি</item>
+    </plurals>
+    <string name="all_watched">সব দেখা হয়েছে</string>
+    <plurals name="moment_count">
+        <item quantity="one">%dটি মুহূর্ত</item>
+        <item quantity="other">%dটি মুহূর্ত</item>
+    </plurals>
+    <string name="watched_today">আজ %s</string>
+
+    <string name="history_paused">হিস্ট্রি বন্ধ আছে। এখন যা দেখবেন, তা হিস্ট্রিতে থাকবে না।</string>
+    <string name="history_incognito">ইনকগনিটো চালু আছে। এখন যা দেখবেন, তা হিস্ট্রিতে থাকবে না।</string>
+    <string name="turn_on">চালু করুন</string>
+    <string name="turn_off">বন্ধ করুন</string>
+    <string name="go_to_date">নির্দিষ্ট তারিখে যান</string>
+    <string name="pause_history">হিস্ট্রি বন্ধ রাখুন</string>
+    <string name="turn_history_on">হিস্ট্রি আবার চালু করুন</string>
+    <string name="history_now_paused">হিস্ট্রি বন্ধ করা হয়েছে</string>
+    <string name="history_now_on">হিস্ট্রি চালু করা হয়েছে</string>
+    <string name="history_deleted">হিস্ট্রি মুছে ফেলা হয়েছে</string>
+    <string name="nothing_watched_then">ওই সময়ে কিছু দেখা হয়নি</string>
+    <plurals name="removed_from_history">
+        <item quantity="one">হিস্ট্রি থেকে %dটি ভিডিও সরানো হয়েছে</item>
+        <item quantity="other">হিস্ট্রি থেকে %dটি ভিডিও সরানো হয়েছে</item>
+    </plurals>
+    <string name="delete_automatically">হিস্ট্রি নিজে থেকে মুছে যাবে</string>
+    <string name="never">কখনও না</string>
+    <plurals name="after_months">
+        <item quantity="one">%d মাস পর</item>
+        <item quantity="other">%d মাস পর</item>
+    </plurals>
+    <string name="history_kept">আপনি না মোছা পর্যন্ত হিস্ট্রি থাকবে</string>
+    <plurals name="history_kept_for">
+        <item quantity="one">ভিডিও %d মাস পর হিস্ট্রি থেকে মুছে যাবে</item>
+        <item quantity="other">ভিডিও %d মাস পর হিস্ট্রি থেকে মুছে যাবে</item>
+    </plurals>
+    <plurals name="keep_history_confirm">
+        <item quantity="one">আপনার হিস্ট্রিতে এর চেয়ে পুরোনো %dটি ভিডিও আছে। সেটি এখনই মুছে যাবে, আর ফেরানো যাবে না।</item>
+        <item quantity="other">আপনার হিস্ট্রিতে এর চেয়ে পুরোনো %dটি ভিডিও আছে। সেগুলো এখনই মুছে যাবে, আর ফেরানো যাবে না।</item>
+    </plurals>
+
+    <string name="liked_empty">কোনো ভিডিও ভালো লাগলে তার নিচের লাইক বাটনে ট্যাপ করুন। পরে ভিডিওটি এখানেই পাবেন।</string>
+    <string name="remove_like">লাইক তুলে নিন</string>
+    <string name="like_removed">লাইক তুলে নেওয়া হয়েছে</string>
+
+    <string name="moments_empty">ভিডিও দেখার সময় কোনো মুহূর্ত সেভ করে রাখুন। পরে এখান থেকে সরাসরি সেই জায়গায় যেতে পারবেন।</string>
+    <string name="play_from">%s থেকে চালান</string>
+    <string name="note">নোট</string>
+    <string name="note_hint">এখানে কী আছে?</string>
+    <string name="add_note">নোট যোগ করুন</string>
+    <string name="edit_note">নোট এডিট করুন</string>
+    <string name="share_from_here">এই মুহূর্ত থেকে শেয়ার করুন</string>
+    <string name="moment_deleted">মুহূর্তটি মুছে ফেলা হয়েছে</string>
+</resources>

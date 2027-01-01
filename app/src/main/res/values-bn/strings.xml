@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">হোম</string>
+    <string name="nav_shorts">শর্টস</string>
+    <string name="nav_search">সার্চ</string>
+    <string name="nav_subscriptions">সাবস্ক্রিপশন</string>
+    <string name="nav_library">আপনি</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="liked_videos">লাইক করা ভিডিও</string>
+    <string name="moments">সেভ করা মুহূর্ত</string>
+    <string name="time_watched">দেখার সময়</string>
+
+    <string name="back">ফিরে যান</string>
+    <string name="cancel">বাতিল</string>
+    <string name="save">সেভ</string>
+    <string name="delete">মুছুন</string>
+    <string name="remove">সরান</string>
+    <string name="clear">খালি করুন</string>
+    <string name="close">বন্ধ করুন</string>
+    <string name="done">হয়ে গেছে</string>
+    <string name="change">বদলান</string>
+    <string name="more_options">আরও অপশন</string>
+    <string name="try_again">আবার চেষ্টা করুন</string>
+    <string name="nothing_here">এখনও কিছু নেই</string>
+    <string name="load_failed">লোড হয়নি। ইন্টারনেট ঠিক আছে কি না দেখে আবার চেষ্টা করুন।</string>
+    <string name="live">লাইভ</string>
+    <plurals name="views">
+        <item quantity="one">%s ভিউ</item>
+        <item quantity="other">%s ভিউ</item>
+    </plurals>
+    <plurals name="watching">
+        <item quantity="one">%s জন দেখছেন</item>
+        <item quantity="other">%s জন দেখছেন</item>
+    </plurals>
+    <string name="starts_at">শুরু হবে %s</string>
+    <string name="upcoming">আসছে</string>
+    <plurals name="subscribers">
+        <item quantity="one">%s সাবস্ক্রাইবার</item>
+        <item quantity="other">%s সাবস্ক্রাইবার</item>
+    </plurals>
+    <string name="verified">ভেরিফাইড</string>
+    <plurals name="video_count">
+        <item quantity="one">%dটি ভিডিও</item>
+        <item quantity="other">%dটি ভিডিও</item>
+    </plurals>
+
+    <string name="continue_watching">দেখা চালিয়ে যান</string>
+    <string name="for_you">আপনার জন্য</string>
+
+    <string name="search_hint">সার্চ করুন বা লিংক পেস্ট করুন</string>
+    <string name="voice_search">ভয়েস সার্চ</string>
+    <string name="filter_all">সব</string>
+    <string name="filter_videos">ভিডিও</string>
+    <string name="filter_channels">চ্যানেল</string>
+    <string name="no_results">কিছু পাওয়া যায়নি। অন্য কিছু লিখে দেখুন।</string>
+
+    <string name="history">হিস্ট্রি</string>
+    <string name="history_search">হিস্ট্রিতে সার্চ করুন</string>
+    <string name="history_empty">যেসব ভিডিও দেখবেন, সেগুলো এখানে থাকবে। এগুলো শুধু এই ডিভাইসেই সেভ হয়।</string>
+    <string name="clear_history">হিস্ট্রি মুছুন</string>
+    <string name="clear_history_confirm">আপনার দেখার পুরো হিস্ট্রি আর তা থেকে তৈরি সাজেশন মুছে যাবে। এগুলো আর ফেরানো যাবে না।</string>
+    <string name="today">আজ</string>
+    <string name="yesterday">গতকাল</string>
+    <string name="watch_later">পরে দেখুন</string>
+    <string name="favorites">প্রিয়</string>
+    <string name="new_playlist">নতুন প্লেলিস্ট</string>
+    <string name="playlist_name">নাম</string>
+    <string name="rename">নাম বদলান</string>
+    <string name="delete_playlist">প্লেলিস্ট মুছুন</string>
+    <string name="delete_playlist_confirm">“%s” মুছে ফেলবেন? ভিডিওগুলোর কিছু হবে না।</string>
+    <string name="play_all">সব চালান</string>
+    <string name="shuffle">এলোমেলো</string>
+    <string name="saved">সেভ করা</string>
+
+    <string name="tab_live">লাইভ</string>
+
+    <string name="play_next">এরপর চালান</string>
+    <string name="plays_next">এরপর চলবে</string>
+    <string name="add_to_queue">কিউতে যোগ করুন</string>
+    <string name="added_to_queue">কিউতে যোগ হয়েছে</string>
+    <string name="add_to_playlist">প্লেলিস্টে সেভ করুন</string>
+    <string name="save_video_to">ভিডিওটি কোথায় সেভ করবেন?</string>
+    <string name="go_to_channel">চ্যানেলে যান</string>
+    <string name="not_interested">আগ্রহী নই</string>
+    <string name="video_hidden">ভিডিওটি লুকানো হয়েছে</string>
+    <string name="hide_channel">এই চ্যানেল দেখাবেন না</string>
+    <string name="channel_hidden">%s লুকানো হয়েছে</string>
+    <string name="share">শেয়ার</string>
+    <string name="remove_from_history">হিস্ট্রি থেকে সরান</string>
+    <string name="remove_from_playlist">প্লেলিস্ট থেকে সরান</string>
+
+    <string name="play">চালান</string>
+    <string name="pause">থামান</string>
+    <string name="next">পরের ভিডিও</string>
+    <string name="previous">আগের ভিডিও</string>
+    <string name="seek_bar">ভিডিওর সময়</string>
+    <string name="fullscreen">ফুল স্ক্রিন</string>
+    <string name="exit_fullscreen">ফুল স্ক্রিন থেকে বের হোন</string>
+    <string name="picture_in_picture">ছোট উইন্ডোতে দেখুন</string>
+    <string name="quality">কোয়ালিটি</string>
+    <string name="quality_auto">অটো</string>
+    <string name="speed">স্পিড</string>
+    <string name="subtitles">ক্যাপশন</string>
+    <string name="off">বন্ধ</string>
+    <string name="audio_track">অডিও ট্র্যাক</string>
+    <string name="audio_only">ভিডিও ছাড়া শুনুন</string>
+    <string name="chapters">চ্যাপ্টার</string>
+    <string name="comments">কমেন্ট</string>
+    <string name="live_chat">লাইভ চ্যাট</string>
+    <string name="comments_disabled">কমেন্ট বন্ধ করা আছে</string>
+    <string name="comment_pinned">পিন করা</string>
+    <plurals name="replies">
+        <item quantity="one">%dটি রিপ্লাই</item>
+        <item quantity="other">%dটি রিপ্লাই</item>
+    </plurals>
+    <string name="related">এরকম আরও</string>
+    <string name="queue">কিউ</string>
+    <string name="description">ডেসক্রিপশন</string>
+    <string name="repeat">রিপিট</string>
+    <string name="repeat_off">বন্ধ</string>
+    <string name="repeat_one">এই ভিডিও</string>
+    <string name="repeat_all">পুরো কিউ</string>
+    <string name="resize">ছবির সাইজ</string>
+    <string name="resize_fit">পুরো ছবি</string>
+    <string name="resize_zoom">জুম</string>
+    <string name="resize_stretch">টেনে বড় করা</string>
+    <string name="sleep_timer">স্লিপ টাইমার</string>
+    <plurals name="sleep_minutes">
+        <item quantity="one">%d মিনিট</item>
+        <item quantity="other">%d মিনিট</item>
+    </plurals>
+    <string name="sleep_end">এই ভিডিও শেষ হলে</string>
+    <string name="sleep_active">%d মিনিট পর থামবে</string>
+    <string name="stats">ভিডিওর টেকনিক্যাল তথ্য</string>
+    <string name="skip_segment">স্কিপ করুন: %s</string>
+    <string name="skipped_segment">স্কিপ হয়েছে: %s</string>
+    <string name="undo">আগের মতো করুন</string>
+    <string name="error_network">YouTube-এর সাথে কানেক্ট করা যাচ্ছে না। ইন্টারনেট ঠিক আছে কি না দেখুন।</string>
+    <string name="error_age">এই ভিডিওতে বয়সের সীমা আছে। দেখতে YouTube অ্যাকাউন্ট লাগে।</string>
+    <string name="error_private">ভিডিওটি প্রাইভেট।</string>
+    <string name="error_paid">এই ভিডিও দেখতে চ্যানেলের মেম্বার হতে হয় বা ভিডিওটি কিনতে হয়।</string>
+    <string name="error_country">ভিডিওটি আপনার দেশে দেখা যায় না।</string>
+    <string name="error_bot">YouTube আপাতত আপনার নেটওয়ার্ক থেকে ভিডিও চালাতে দিচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।</string>
+    <string name="error_unavailable">ভিডিওটি পাওয়া যাচ্ছে না।</string>
+    <string name="error_unsupported">আপনার ডিভাইসে এই ভিডিও চলে না। সেটিংসে গিয়ে অন্য ভিডিও ফরম্যাট দিয়ে দেখতে পারেন।</string>
+    <string name="error_unknown">ভিডিওটি চালানো গেল না।</string>
+</resources>

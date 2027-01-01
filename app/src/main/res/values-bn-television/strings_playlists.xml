@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playlist_empty">প্লেলিস্টটি খালি। কোনো ভিডিওতে OK চেপে ধরে রাখুন, তারপর “প্লেলিস্টে সেভ করুন” বেছে নিন।</string>
+    <string name="watch_later_empty">পরে দেখার জন্য ভিডিও রেখে দিন। ভিডিওতে OK চেপে ধরে রাখুন, তারপর এই লিস্টে সেভ করুন।</string>
+</resources>

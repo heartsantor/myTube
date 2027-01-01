@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Links from other apps -->
+    <string name="open_links">Open YouTube links here</string>
+    <string name="open_links_about">Android asks you to allow this: choose “Add link” there and tick every address</string>
+    <string name="open_links_words">default app, browser, supported links, chat</string>
+    <string name="open_links_some">Only some of them</string>
+    <string name="open_links_hint">Open YouTube links here?</string>
+    <string name="open_links_hint_text">Links from chats and websites can play in this app instead of the browser. Allow it once: in Android’s settings, choose “Add link” and tick every address.</string>
+    <string name="open_links_allow">Open settings</string>
+    <string name="open_links_no">No, thanks</string>
+    <string name="play_shared">Play shared links at once</string>
+    <string name="play_shared_about">Otherwise you are asked whether to play, queue or save the video</string>
+    <string name="play_shared_words">share, ask, queue, chat</string>
+
+    <!-- Saving -->
+    <string name="save_to">Save to %s</string>
+    <string name="saved_to">Saved to %s</string>
+    <!-- Bell of a channel -->
+    <string name="bell_of">Notifications from %s</string>
+    <string name="bell_all">All videos</string>
+    <string name="bell_long">Only long videos</string>
+    <string name="bell_long_about">Everything but Shorts</string>
+
+    <!-- Groups of channels -->
+    <plurals name="group_some">
+        <item quantity="one">%1$d of %2$d channel</item>
+        <item quantity="other">%1$d of %2$d channels</item>
+    </plurals>
+    <string name="alerts_at">Time of day</string>
+    <string name="alerts_at_words">hour, clock, daily, summary, evening</string>
+    <string name="alerts_at_blocked">Can be chosen when the app looks every 24 hours</string>
+
+    <!-- What the subscriptions show -->
+    <string name="content_feed">In your subscriptions</string>
+    <string name="subs_hide_started">Hide videos you have started</string>
+    <string name="subs_hide_live">Hide live streams</string>
+    <string name="subs_hide_planned">Hide planned videos</string>
+    <string name="subs_all_hidden">Everything here is of a kind you have hidden.</string>
+    <string name="subs_show_hidden">Show all of it</string>
+    <string name="hide_live_words">stream, premiere, upcoming, coming up, scheduled</string>
+    <!-- Own playlists -->
+    <string name="playlist_edit">Edit playlist</string>
+    <string name="cover_use">Use as cover</string>
+    <string name="cover_remove">Use the first picture as cover</string>
+    <string name="cover_changed">Cover changed</string>
+    <!-- Incognito -->
+    <string name="incognito_on_about">Incognito is on. Nothing you watch or search for is saved.</string>
+    <string name="incognito_ends">It ends when the app is closed.</string>
+    <string name="incognito_ends_after">It ends when the app is closed, or after %1$s without use.</string>
+    <string name="incognito_end">End incognito</string>
+    <string name="incognito_end_never">When the app is closed</string>
+    <string name="incognito_end_after">After %1$s without use</string>
+
+    <!-- App lock -->
+    <string name="app_lock">App lock</string>
+    <string name="app_lock_about">Asks for your fingerprint, face or PIN before the app opens. Sound goes on.</string>
+    <string name="app_lock_needs">First set up a screen lock on this device. Tap to do it now.</string>
+    <string name="app_lock_always">Every time</string>
+    <string name="app_lock_after">After %1$s away</string>
+    <string name="app_lock_words">fingerprint, face, pin, password, protect, children, kids, secure</string>
+    <string name="app_locked">myTube is locked</string>
+    <string name="unlock">Unlock</string>
+    <!-- Main menu, and what is hidden where -->
+    <string name="menu_pages">Main menu</string>
+    <string name="menu_pages_fixed">Always there</string>
+    <string name="menu_pages_words">tabs, bottom bar, navigation, sort, order, hide, shorts, subscriptions</string>
+    <string name="everywhere">Everywhere</string>
+    <string name="nowhere">Nowhere</string>
+    <string name="hide_shorts_about">Leaves the short upright videos out, everywhere or only in some places</string>
+    <string name="hide_shorts_everywhere">Also their page in the main menu</string>
+    <string name="hide_shorts_home">Also below the video that plays</string>
+    <string name="shorts_hide_here">Hide Shorts on Home</string>
+    <string name="shorts_hide_everywhere">Hide Shorts everywhere</string>
+    <string name="hide_shorter">Hide videos shorter than</string>
+    <string name="hide_longer">Hide videos longer than</string>
+    <string name="hide_length_about">In all lists but your own. Shorts and live streams do not count.</string>
+    <string name="hide_length_words">length, duration, minutes, hours, limit, clips</string>
+    <!-- Widget -->
+    <string name="widget_add">Widget “Continue watching”</string>
+    <string name="widget_about">The videos you have not finished, on the home screen of your device</string>
+    <string name="widget_empty">Nothing to continue. Videos you stop in the middle show up here.</string>
+    <string name="widget_locked">The app is locked, so nothing is shown here.</string>
+    <string name="widget_words">home screen, launcher, shortcut, add</string>
+    <!-- History and backups -->
+    <string name="clear_days">Choose days…</string>
+    <string name="clear_days_title">First and last day to delete</string>
+    <string name="clear_first_day">First day to delete</string>
+    <string name="clear_last_day">Last day to delete</string>
+    <string name="backup_auto">Save backups automatically</string>
+    <string name="backup_auto_about">Into a folder you choose. The oldest one is deleted to make room for a new one.</string>
+    <string name="backup_every">How often</string>
+    <string name="backup_daily">Every day</string>
+    <string name="backup_weekly">Every week</string>
+    <string name="backup_monthly">Every 30 days</string>
+    <string name="backup_keep">Backups to keep</string>
+</resources>

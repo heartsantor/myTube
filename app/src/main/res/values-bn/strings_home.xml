@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_recent">সদ্য আপলোড করা</string>
+    <string name="home_new_to_you">আপনার জন্য নতুন</string>
+    <string name="home_topic_music">গান</string>
+    <string name="home_topic_gaming">গেমিং</string>
+    <string name="home_topic_news">খবর</string>
+    <string name="home_topic_sports">খেলাধুলা</string>
+    <string name="home_topic_learning">শিক্ষা</string>
+    <string name="home_topic_podcasts">পডকাস্ট</string>
+
+    <string name="home_choose_topics">বিষয় বেছে নিন</string>
+    <string name="home_ask_title">কী ধরনের ভিডিও দেখতে ভালো লাগে?</string>
+    <string name="home_ask_text">যতগুলো খুশি বেছে নিন। আপনার পছন্দ শুধু এই ডিভাইসেই থাকে।</string>
+    <string name="home_skip">স্কিপ করুন</string>
+
+    <string name="home_from_channels">আপনার চ্যানেলের নতুন ভিডিও</string>
+    <string name="home_new_videos">নতুন ভিডিও</string>
+    <string name="home_offline">এখন নতুন ভিডিও আনা যাচ্ছে না। ইন্টারনেট ঠিক আছে কি না দেখুন।</string>
+    <string name="home_remove_unfinished">এই সারি থেকে সরান</string>
+    <string name="home_removed_unfinished">“দেখা চালিয়ে যান” থেকে সরানো হয়েছে</string>
+    <string name="home_shorts_hidden">শর্টস লুকানো হয়েছে। সেটিংস থেকে আবার আনতে পারবেন।</string>
+    <string name="home_music_chart">সেরা ১০০ গানের ভিডিও</string>
+</resources>

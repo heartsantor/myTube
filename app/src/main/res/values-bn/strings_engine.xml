@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_members">ভিডিওটি শুধু এই চ্যানেলের মেম্বাররা দেখতে পারেন।</string>
+    <string name="error_kids">অ্যাকাউন্ট ছাড়া এই ভিডিও চলে না। বাচ্চাদের জন্য তৈরি ভিডিওতে সাধারণত এমন হয়।</string>
+    <string name="error_upcoming">ভিডিওটি এখনও শুরু হয়নি।</string>
+
+    <string name="media_back_10">১০ সেকেন্ড পেছনে</string>
+    <string name="media_forward_10">১০ সেকেন্ড সামনে</string>
+</resources>

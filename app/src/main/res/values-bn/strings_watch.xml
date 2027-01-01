@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="watch_more">…আরও</string>
+    <string name="watch_listen">শুনুন</string>
+    <string name="watch_moment">মুহূর্ত</string>
+    <string name="watch_hide">লুকান</string>
+    <string name="watch_hide_about">কী দেখতে চান না?</string>
+    <string name="watch_from_channel">এই চ্যানেলের</string>
+    <string name="watch_next">এরপর: %s</string>
+
+    <string name="watch_share_from">%s থেকে শুরু হবে</string>
+    <string name="watch_copy_link">লিংক কপি করুন</string>
+    <string name="watch_other_apps">অন্য অ্যাপ</string>
+    <string name="watch_copy_text">লেখা কপি করুন</string>
+    <string name="watch_copied">কপি হয়েছে</string>
+    <string name="watch_copy_failed">কপি করা গেল না</string>
+
+    <string name="watch_moment_at">%s-এর মুহূর্ত</string>
+    <string name="watch_moment_save">এই মুহূর্ত সেভ করুন</string>
+    <string name="watch_moment_save_note">নোটসহ সেভ করুন</string>
+    <string name="watch_moment_saved">%s-এর মুহূর্ত সেভ হয়েছে</string>
+    <string name="watch_moments_before">এই ভিডিওর সেভ করা মুহূর্ত</string>
+
+    <string name="watch_original_title">আসল টাইটেল: %s</string>
+    <string name="watch_no_description">ডেসক্রিপশন লোড হয়নি।</string>
+    <string name="watch_published">প্রকাশের তারিখ</string>
+    <plurals name="watch_likes" tools:ignore="ImpliedQuantity">
+        <item quantity="one">লাইক</item>
+        <item quantity="other">লাইক</item>
+    </plurals>
+    <plurals name="watch_views" tools:ignore="ImpliedQuantity">
+        <item quantity="one">ভিউ</item>
+        <item quantity="other">ভিউ</item>
+    </plurals>
+    <plurals name="watch_viewers" tools:ignore="ImpliedQuantity">
+        <item quantity="one">এখন দেখছেন</item>
+        <item quantity="other">এখন দেখছেন</item>
+    </plurals>
+
+    <string name="watch_comments_top">সেরা</string>
+    <string name="watch_comments_newest">নতুন</string>
+    <string name="watch_read_comments">কমেন্টগুলো পড়ুন</string>
+    <string name="watch_no_comments">এখনও কোনো কমেন্ট নেই</string>
+    <string name="watch_read_more">আরও পড়ুন</string>
+    <string name="watch_edited">এডিট করা</string>
+    <string name="watch_hearted">ক্রিয়েটর লাভ দিয়েছেন</string>
+    <string name="watch_creator_replied">ক্রিয়েটর রিপ্লাই দিয়েছেন</string>
+    <string name="watch_replies">রিপ্লাই</string>
+    <string name="watch_show_replies">রিপ্লাই দেখান</string>
+    <string name="watch_go_to">%s-এ যান</string>
+    <string name="watch_answer_in_browser">রিপ্লাই দিতে ব্রাউজারে খুলুন</string>
+
+    <string name="watch_chat_about">লাইভ চলার সময় সবাই কী লিখছেন, পড়ুন</string>
+    <string name="watch_chat_replay">চ্যাট রিপ্লে</string>
+    <string name="chat_top">সেরা মেসেজ</string>
+    <string name="chat_all">সব মেসেজ</string>
+    <string name="watch_chat_replay_about">লাইভের সময় সবাই যা লিখেছিলেন</string>
+    <string name="watch_chat_quiet">এখনও কেউ কিছু লেখেননি</string>
+    <string name="watch_chat_over">চ্যাট শেষ</string>
+    <string name="watch_chat_lost">চ্যাট লোড হয়নি।</string>
+    <string name="watch_new_messages">নতুন মেসেজ</string>
+    <string name="watch_moderator">মডারেটর</string>
+    <string name="watch_member">মেম্বার</string>
+
+    <string name="watch_transcript">ট্রান্সক্রিপ্ট</string>
+    <string name="watch_transcript_language">ভাষা</string>
+    <string name="watch_automatic_captions">%s (অটোমেটিক)</string>
+    <string name="watch_search_transcript">ভিডিওর কথার মধ্যে সার্চ করুন</string>
+    <string name="watch_not_said">এই ভিডিওতে কেউ এ কথা বলেননি</string>
+    <string name="watch_transcript_not_now">এই মুহূর্তে এই ভিডিওর ট্রান্সক্রিপ্ট পাওয়া যাচ্ছে না। পরে আবার চেষ্টা করুন।</string>
+    <string name="watch_follow_video">ভিডিওর সাথে চলুন</string>
+
+    <string name="watch_queue_position">%1$d / %2$d</string>
+    <string name="watch_autoplay_about">কিউ শেষ হলে এরকম আরেকটি ভিডিও চলবে</string>
+    <string name="watch_queue_remove">কিউ থেকে সরান</string>
+    <string name="watch_queue_removed">কিউ থেকে সরানো হয়েছে</string>
+    <string name="watch_queue_shuffled">এলোমেলো করা হয়েছে</string>
+    <string name="watch_queue_cleared">কিউ খালি করা হয়েছে</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- After a tap on a video has replaced a queue the user had put together -->
+    <string name="queue_replaced">Your queue was replaced</string>
+
+    <!-- On the picture. %s is a position in the video such as 12:40 -->
+    <string name="jump_ahead">Jump ahead to %s</string>
+    <string name="jump_back">Back to %s</string>
+    <string name="jump_to_highlight">Jump to highlight</string>
+    <string name="sound_off">Sound is off</string>
+
+    <!-- SponsorBlock. The first three stand below the title of a video -->
+    <string name="whole_video_sponsor">The whole video is sponsored</string>
+    <string name="whole_video_selfpromo">The whole video promotes something of its own</string>
+    <string name="whole_video_access">The creator got the product for free or at a lower price</string>
+    <string name="segment_hook">Teaser or greeting</string>
+    <string name="segment_hook_about">“Stay until the end”, hello and goodbye</string>
+    <string name="jump_to_highlight_about">A button at the start leads to the part most people look for</string>
+
+    <!-- Behind the gear of the player -->
+    <string name="mute">Turn the sound off</string>
+
+    <!-- Captions and the spoken text in another language -->
+    <string name="translate_to">Translate to…</string>
+    <string name="translate_about">YouTube does this by machine, so there can be mistakes.</string>
+    <string name="translating">Translating the captions…</string>
+    <string name="translation_refused">YouTube does not translate at the moment. Try again later.</string>
+
+    <!-- What the videos of one channel do differently -->
+    <string name="for_this_channel">For this channel</string>
+    <string name="for_this_channel_about">Kept for all videos of %s.</string>
+    <string name="as_other_videos">As other videos</string>
+
+    <!-- Mobile data. The quality, such as "480p" -->
+    <string name="on_mobile_data">You are on mobile data. Picture: up to %s</string>
+    <string name="on_mobile_data_unlimited">You are on mobile data. Picture: no limit</string>
+    <string name="mobile_data_notice">Tell me about mobile data</string>
+    <string name="mobile_data_notice_about">A short message when videos begin to use it</string>
+
+    <!-- A planned stream or premiere -->
+    <string name="starts_any_moment">Should start any moment</string>
+    <plurals name="days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
+    <!-- Higher or lower sound, in half tones -->
+    <string name="pitch">Pitch</string>
+    <string name="pitch_about">In half tones, for this video. The speed stays as it is.</string>
+    <string name="lower">Lower</string>
+    <string name="higher">Higher</string>
+
+    <!-- Sleep timer and bedtime -->
+    <string name="sleep_after_video">Let the video end</string>
+    <string name="sleep_after_video_about">When the time is up, it still plays to its end</string>
+    <string name="bedtime_after_video">Let the video end first</string>
+    <string name="bedtime_after_video_about">The reminder comes before the next video instead of in the middle</string>
+
+    <string name="open_in_other_player">Open in another player</string>
+</resources>

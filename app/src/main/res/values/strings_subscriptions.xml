@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Subscribe button and what can be set for a channel -->
+    <string name="subscribe">Subscribe</string>
+    <string name="subscribed">Subscribed</string>
+    <string name="unsubscribe">Unsubscribe</string>
+    <string name="subscription_added">Subscription added</string>
+    <string name="unsubscribed_from">Unsubscribed from %s</string>
+    <string name="no_group">No group</string>
+    <string name="new_group">New group</string>
+    <string name="group_name">Name of the group</string>
+
+    <!-- Page with the new videos -->
+    <string name="refresh">Look for new videos</string>
+    <string name="subs_view_channel">View channel</string>
+    <string name="subs_show_all">Show all channels</string>
+    <string name="subs_options">What to show</string>
+    <string name="subs_hide_watched">Hide watched videos</string>
+    <string name="subs_up_to_date">You are up to date</string>
+    <string name="subs_coming_up">Coming up</string>
+    <string name="subs_none">Subscribe to a channel and its new videos appear here.</string>
+    <string name="subs_find_channels">Find channels</string>
+    <string name="subs_import">Import from YouTube or NewPipe</string>
+    <string name="subs_empty">There are no videos here yet.</string>
+    <string name="subs_filter_empty">There are no videos here right now.</string>
+    <string name="subs_show_everything">Show all videos</string>
+    <string name="subs_channel_empty">This channel has no new videos.</string>
+    <string name="subs_all_watched">You have watched everything here.</string>
+    <string name="subs_show_watched">Show watched videos</string>
+    <plurals name="subs_channels_failed">
+        <item quantity="one">%d channel could not be checked</item>
+        <item quantity="other">%d channels could not be checked</item>
+    </plurals>
+
+    <!-- List of all channels -->
+    <string name="all_channels">All channels</string>
+    <string name="channels_search">Search your channels</string>
+    <string name="channels_by_name">A–Z</string>
+    <string name="channels_by_upload">Newest video</string>
+    <string name="channels_by_watched">Most watched</string>
+    <string name="channels_not_found">None of your channels has this name.</string>
+    <string name="channels_newest">Newest video %s</string>
+    <string name="channels_silent">No new videos for over a year</string>
+    <string name="channels_select">Select channels</string>
+    <string name="channels_put_into_group">Put into groups</string>
+    <plurals name="channels_unsubscribed">
+        <item quantity="one">Unsubscribed from %d channel</item>
+        <item quantity="other">Unsubscribed from %d channels</item>
+    </plurals>
+    <string name="groups">Groups</string>
+    <string name="groups_edit">Edit groups</string>
+    <string name="group_renamed">The group is now called “%s”</string>
+    <string name="group_deleted">Group “%s” deleted. The channels are still there.</string>
+    <plurals name="channel_count">
+        <item quantity="one">%d channel</item>
+        <item quantity="other">%d channels</item>
+    </plurals>
+</resources>

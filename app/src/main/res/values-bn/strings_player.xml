@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="minimize">প্লেয়ার ছোট করুন</string>
+    <string name="show_controls">বাটনগুলো দেখান</string>
+    <string name="autoplay_next">অটোপ্লে</string>
+    <string name="go_to_live">লাইভে যান</string>
+    <string name="more_videos">আরও ভিডিও</string>
+    <string name="next_video">পরের ভিডিও</string>
+    <string name="watch_again">আবার দেখুন</string>
+    <string name="open_in_browser">ব্রাউজারে খুলুন</string>
+    <string name="show_video">ভিডিও দেখান</string>
+    <string name="release_to_cancel">ছেড়ে দিলে বাতিল হবে</string>
+    <string name="seconds_short">%d সে.</string>
+
+    <string name="up_next_in">%d সেকেন্ড পর পরের ভিডিও</string>
+    <string name="play_now">এখনই চালান</string>
+    <string name="stay_here">এখানেই থাকুন</string>
+    <string name="still_watching">এখনও দেখছেন?</string>
+    <string name="still_watching_about">অনেকক্ষণ ধরে এই ডিভাইসে কেউ কিছু করেনি।</string>
+    <string name="keep_watching">দেখতে থাকুন</string>
+    <string name="take_break">একটু বিরতি নেবেন?</string>
+    <plurals name="take_break_about">
+        <item quantity="one">আপনি %d মিনিট ধরে ভিডিও দেখছেন।</item>
+        <item quantity="other">আপনি %d মিনিট ধরে ভিডিও দেখছেন।</item>
+    </plurals>
+    <string name="bedtime_now">ঘুমাতে যাবেন?</string>
+    <string name="bedtime_about">যতক্ষণ জেগে থাকতে চেয়েছিলেন, তার চেয়ে দেরি হয়ে গেছে।</string>
+    <string name="ask_in_15">১৫ মিনিট পর আবার বলুন</string>
+    <string name="player_closed">প্লেয়ার বন্ধ করা হয়েছে</string>
+    <string name="most_replayed">সবচেয়ে বেশি দেখা অংশ</string>
+
+    <string name="brightness_level">ব্রাইটনেস %d%%</string>
+    <string name="volume_level">ভলিউম %d%%</string>
+    <string name="fills_screen">পুরো স্ক্রিন জুড়ে</string>
+    <string name="original_size">আসল সাইজ</string>
+    <string name="lock_screen">স্ক্রিন লক করুন</string>
+    <string name="unlock_screen">আনলক করতে ট্যাপ করুন</string>
+
+    <string name="like">লাইক</string>
+    <string name="dislike">ডিসলাইক</string>
+    <string name="added_to_liked">লাইক করা ভিডিওতে যোগ হয়েছে</string>
+    <string name="disliked">এরকম ভিডিও কম দেখানো হবে</string>
+
+    <string name="quality_auto_about">আপনার ইন্টারনেট অনুযায়ী</string>
+    <string name="quality_high">আরও পরিষ্কার ছবি</string>
+    <string name="quality_high_about">ডাটা বেশি খরচ হয়</string>
+    <string name="quality_saver">ডাটা সেভার</string>
+    <string name="quality_saver_about">ছবি কম পরিষ্কার হয়</string>
+    <string name="quality_now">%1$s (%2$s)</string>
+    <string name="all_qualities">সব ফরম্যাট</string>
+    <plurals name="sleep_longer">
+        <item quantity="one">আরও %d মিনিট</item>
+        <item quantity="other">আরও %d মিনিট</item>
+    </plurals>
+    <string name="repeat_part">একটি অংশ রিপিট করুন</string>
+    <string name="repeat_part_about">যে অংশ বারবার দেখতে চান, তার শুরুতে গিয়ে “এখান থেকে” বাটনে ট্যাপ করুন। তারপর শেষে গিয়ে “এই পর্যন্ত” বাটনে ট্যাপ করুন।</string>
+    <string name="repeat_from_here">এখান থেকে</string>
+    <string name="repeat_to_here">এই পর্যন্ত</string>
+    <string name="repeat_part_stop">রিপিট বন্ধ করুন</string>
+    <string name="speed_normal">নরমাল</string>
+    <string name="slower">স্পিড কমান</string>
+    <string name="faster">স্পিড বাড়ান</string>
+    <string name="speed_for_channel">%s-এর সব ভিডিও এই স্পিডে চালান</string>
+    <string name="more_settings">আরও</string>
+    <string name="ambient_mode">অ্যাম্বিয়েন্ট লাইট</string>
+    <string name="ambient_mode_about">ভিডিওর রং নিচের পেজে হালকা আলোর মতো ছড়িয়ে পড়ে</string>
+    <string name="stable_volume">সমান ভলিউম</string>
+    <string name="stable_volume_about">সাউন্ড আস্তে হলে বাড়ায়, বেশি জোরে হলে কমায়</string>
+    <string name="skip_silence">নীরব অংশ স্কিপ করুন</string>
+    <string name="skip_silence_about">যেখানে কোনো সাউন্ড নেই, সেই অংশ বাদ দিয়ে চলে</string>
+</resources>

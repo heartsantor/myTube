@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications">Notifications</string>
+
+    <!-- In Android's list of notifications -->
+    <string name="channel_reminders">Reminders</string>
+    <string name="notification_live">%s is live now</string>
+    <plurals name="notification_and_more">
+        <item quantity="one">%1$s · and %2$d more</item>
+        <item quantity="other">%1$s · and %2$d more</item>
+    </plurals>
+    <plurals name="notification_new_videos">
+        <item quantity="one">%d new video</item>
+        <item quantity="other">%d new videos</item>
+    </plurals>
+    <string name="notification_starts_at">starts at %s</string>
+    <string name="notification_started_at">started at %s</string>
+
+    <!-- Bell of a channel and reminders -->
+    <string name="bell_is_on">You will hear about new videos of %s</string>
+    <string name="bell_is_off">Notifications from %s are off</string>
+    <plurals name="bells_are_on_again">
+        <item quantity="one">Notifications are on again, also for %d other channel</item>
+        <item quantity="other">Notifications are on again, also for %d other channels</item>
+    </plurals>
+    <string name="remind_me">Remind me</string>
+    <string name="reminder_set">Reminder set</string>
+    <string name="reminder_added">You will be told shortly before it starts</string>
+    <string name="reminder_removed">Reminder removed</string>
+    <string name="notifications_blocked">Android does not let this app show notifications. You can allow them in the settings of your device.</string>
+    <string name="open_settings">Open settings</string>
+
+    <!-- Page behind the bell -->
+    <string name="alerts_intro">Turn on the bell of a channel, and you hear about its new videos. They are also listed here.</string>
+    <string name="alerts_for_all">Turn on for all channels</string>
+    <string name="alerts_choose">Choose channels</string>
+    <string name="alerts_are_on">You will hear about new videos of all your channels</string>
+    <string name="alerts_paused">Notifications about new videos are off.</string>
+    <string name="alerts_resume">Turn on again</string>
+    <string name="alerts_no_channels">Subscribe to a channel first. Then you can be told about its new videos.</string>
+    <string name="alerts_not_on_tv">Notifications about new videos are for phones and tablets. On this screen you find new videos under Subscriptions.</string>
+    <string name="alerts_nothing_new">No new videos yet. They appear here as soon as one is found.</string>
+    <string name="alerts_check_now">Look now</string>
+    <string name="alerts_mark_read">Mark all as read</string>
+    <string name="alerts_unread">New</string>
+    <string name="alerts_remove">Remove from this list</string>
+    <string name="alerts_removed">Removed from the list</string>
+    <string name="alerts_channel_off">Stop notifications from %s</string>
+    <string name="alerts_settings">Notification settings</string>
+    <string name="alerts_sound">Sound and more</string>
+    <string name="alerts_sound_about">Opens the settings of your device</string>
+    <string name="alerts_sound_words">ringtone, vibration, sound, silent, badge</string>
+</resources>

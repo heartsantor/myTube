@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="minimize">Make the player small</string>
+    <!-- What a screen reader says a tap on the video does -->
+    <string name="show_controls">Show the buttons</string>
+    <string name="autoplay_next">Autoplay</string>
+    <string name="go_to_live">Go to live</string>
+    <string name="more_videos">More videos</string>
+    <string name="next_video">Next video</string>
+    <string name="watch_again">Watch again</string>
+    <string name="open_in_browser">Open in browser</string>
+    <string name="show_video">Show video</string>
+    <string name="release_to_cancel">Release to cancel</string>
+    <!-- As in "+10 s" after a double tap -->
+    <string name="seconds_short">%d s</string>
+
+    <!-- Shown over the picture when a video is over or has to wait -->
+    <string name="up_next_in">Up next in %d</string>
+    <string name="play_now">Play now</string>
+    <string name="stay_here">Stay here</string>
+    <string name="still_watching">Are you still watching?</string>
+    <string name="still_watching_about">Nobody has touched this device for a while.</string>
+    <string name="keep_watching">Keep watching</string>
+    <string name="take_break">Time for a break?</string>
+    <plurals name="take_break_about">
+        <item quantity="one">You have been watching for %d minute.</item>
+        <item quantity="other">You have been watching for %d minutes.</item>
+    </plurals>
+    <string name="bedtime_now">Time for bed?</string>
+    <string name="bedtime_about">It is later than you wanted to stay up.</string>
+    <string name="ask_in_15">Ask again in 15 minutes</string>
+    <string name="player_closed">Player closed</string>
+    <string name="most_replayed">Most replayed</string>
+
+    <string name="brightness_level">Brightness %d%%</string>
+    <string name="volume_level">Volume %d%%</string>
+    <string name="fills_screen">Fills the screen</string>
+    <string name="original_size">Original size</string>
+    <string name="lock_screen">Lock screen</string>
+    <string name="unlock_screen">Tap to unlock</string>
+
+    <string name="like">Like</string>
+    <string name="dislike">Dislike</string>
+    <string name="added_to_liked">Added to liked videos</string>
+    <string name="disliked">You will see less like this</string>
+
+    <string name="quality_auto_about">Fits your connection</string>
+    <string name="quality_high">Higher picture quality</string>
+    <string name="quality_high_about">Uses more data</string>
+    <string name="quality_saver">Data saver</string>
+    <string name="quality_saver_about">Lower picture quality</string>
+    <!-- The way the size is chosen, and the size right now, such as "Auto (720p)" -->
+    <string name="quality_now">%1$s (%2$s)</string>
+    <string name="all_qualities">All formats</string>
+    <plurals name="sleep_longer">
+        <item quantity="one">%d minute longer</item>
+        <item quantity="other">%d minutes longer</item>
+    </plurals>
+    <string name="repeat_part">Repeat a part</string>
+    <string name="repeat_part_about">Play to where the part begins and tap “From here”, then to its end and tap “To here”.</string>
+    <string name="repeat_from_here">From here</string>
+    <string name="repeat_to_here">To here</string>
+    <string name="repeat_part_stop">Stop repeating</string>
+    <string name="speed_normal">Normal</string>
+    <string name="slower">Slower</string>
+    <string name="faster">Faster</string>
+    <string name="speed_for_channel">Always use this speed for %s</string>
+    <string name="more_settings">More</string>
+    <string name="ambient_mode">Ambient light</string>
+    <string name="ambient_mode_about">The colors of the video glow on the page below it</string>
+    <string name="stable_volume">Even volume</string>
+    <string name="stable_volume_about">Makes quiet parts louder and loud parts quieter</string>
+    <string name="skip_silence">Skip silence</string>
+    <string name="skip_silence_about">Jumps over parts without sound</string>
+</resources>

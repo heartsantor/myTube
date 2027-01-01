@@ -1,7 +1,9 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.baselineprofile)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
@@ -17,8 +19,21 @@ android {
         applicationId = "io.github.heartsantor.mytube"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
+    }
+
+    // Releases are signed with the key named in keystore.properties. Without that file the debug key is used, so
+    // that everybody can build a fast version for the own device.
+    val keystore = rootProject.file("keystore.properties").takeIf { it.exists() }
+        ?.let { file -> Properties().apply { file.inputStream().use(::load) } }
+    signingConfigs {
+        if (keystore != null) create("release") {
+            storeFile = rootProject.file(keystore.getProperty("storeFile"))
+            storePassword = keystore.getProperty("storePassword")
+            keyAlias = keystore.getProperty("keyAlias")
+            keyPassword = keystore.getProperty("keyPassword")
+        }
     }
 
     buildTypes {
@@ -28,6 +43,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.getByName(if (keystore != null) "release" else "debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -40,6 +56,15 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
     }
+
+    androidResources {
+        // For the list of languages in the settings of Android 13 and later.
+        generateLocaleConfig = true
+        localeFilters += listOf("en", "bn")
+    }
+
+    // Otherwise a store would leave out the language that somebody chooses in the app.
+    bundle.language.enableSplit = false
 
     buildFeatures {
         compose = true
@@ -70,6 +95,13 @@ kotlin {
     }
 }
 
+// The profile in src/main/generated tells Android which code to compile ahead. Make a new one with a device
+// connected: ./gradlew :app:generateBaselineProfile
+baselineProfile {
+    dexLayoutOptimization = true
+    mergeIntoMain = true
+}
+
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
@@ -94,6 +126,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.profileinstaller)
+    implementation(libs.androidx.work)
 
     implementation(libs.media3.common)
     implementation(libs.media3.datasource.okhttp)
@@ -108,11 +142,14 @@ dependencies {
     ksp(libs.room.compiler)
 
     implementation(libs.coil.compose)
+    implementation(libs.coil.gif)
     implementation(libs.coil.network.okhttp)
     implementation(libs.coroutines.android)
     implementation(libs.newpipe.extractor)
     implementation(libs.okhttp)
     implementation(libs.serialization.json)
+
+    baselineProfile(project(":benchmark"))
 
     testImplementation(libs.coroutines.test)
     testImplementation(libs.junit)

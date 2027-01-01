@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pills above the list -->
+    <string name="home_recent">Recently uploaded</string>
+    <string name="home_new_to_you">New to you</string>
+    <string name="home_topic_music">Music</string>
+    <string name="home_topic_gaming">Gaming</string>
+    <string name="home_topic_news">News</string>
+    <string name="home_topic_sports">Sports</string>
+    <string name="home_topic_learning">Learning</string>
+    <string name="home_topic_podcasts">Podcasts</string>
+
+    <!-- Choosing topics -->
+    <string name="home_choose_topics">Choose topics</string>
+    <string name="home_ask_title">What do you like to watch?</string>
+    <string name="home_ask_text">Choose as many as you like. Your choice stays on this device.</string>
+    <string name="home_skip">Skip</string>
+
+    <!-- The list -->
+    <string name="home_from_channels">New from your channels</string>
+    <string name="home_new_videos">New videos</string>
+    <string name="home_offline">No new videos right now. Check your connection.</string>
+    <string name="home_remove_unfinished">Remove from this row</string>
+    <string name="home_removed_unfinished">Removed from Continue watching</string>
+    <string name="home_shorts_hidden">Shorts are hidden. Settings can bring them back.</string>
+    <string name="home_music_chart">Top 100 music videos</string>
+</resources>

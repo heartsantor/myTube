@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ends_at">Ends at %1$s</string>
+    <string name="tv_menu_hint">Hold OK on a video to save it, add it to the queue and more</string>
+    <string name="match_frame_rate">Match the screen to the video</string>
+    <string name="match_frame_rate_about">Films move more evenly. The screen can go black for a moment when a video starts.</string>
+    <string name="match_frame_rate_words">frame rate, refresh rate, 24p, judder, stutter, Hz</string>
+</resources>

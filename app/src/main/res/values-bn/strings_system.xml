@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_links">YouTube লিংক এই অ্যাপে খুলুন</string>
+    <string name="open_links_about">এর জন্য Android-এর অনুমতি লাগে। সেখানে “Add link” (লিঙ্ক যোগ করুন) বেছে নিয়ে সব ঠিকানায় টিক দিন</string>
+    <string name="open_links_words">ডিফল্ট অ্যাপ, ব্রাউজার, লিংক, চ্যাট, default app, browser, supported links, link, chat</string>
+    <string name="open_links_some">শুধু কয়েকটি</string>
+    <string name="open_links_hint">YouTube লিংক এই অ্যাপে খুলবেন?</string>
+    <string name="open_links_hint_text">চ্যাট আর ওয়েবসাইটের লিংক ব্রাউজারের বদলে এই অ্যাপে চলতে পারে। একবার অনুমতি দিলেই হবে। Android-এর সেটিংসে “Add link” (লিঙ্ক যোগ করুন) বেছে নিয়ে সব ঠিকানায় টিক দিন।</string>
+    <string name="open_links_allow">সেটিংস খুলুন</string>
+    <string name="open_links_no">না, থাক</string>
+    <string name="play_shared">শেয়ার করা লিংক সাথে সাথে চালান</string>
+    <string name="play_shared_about">না হলে জিজ্ঞেস করবে, ভিডিওটি চালাবেন, কিউতে যোগ করবেন নাকি সেভ করবেন</string>
+    <string name="play_shared_words">শেয়ার, জিজ্ঞেস করা, কিউ, চ্যাট, লিংক, share, ask, queue, chat, link</string>
+
+    <string name="save_to">“%s”-এ সেভ করুন</string>
+    <string name="saved_to">“%s”-এ সেভ হয়েছে</string>
+    <string name="bell_of">%s-এর নোটিফিকেশন</string>
+    <string name="bell_all">সব ভিডিও</string>
+    <string name="bell_long">শুধু বড় ভিডিও</string>
+    <string name="bell_long_about">শর্টস বাদে সব</string>
+
+    <plurals name="group_some">
+        <item quantity="one">%2$dটি চ্যানেলের মধ্যে %1$dটি</item>
+        <item quantity="other">%2$dটি চ্যানেলের মধ্যে %1$dটি</item>
+    </plurals>
+    <string name="alerts_at">কয়টায় খুঁজবে</string>
+    <string name="alerts_at_words">সময়, ঘড়ি, প্রতিদিন, দিনে একবার, সন্ধ্যা, hour, clock, daily, summary, evening, shomoy, protidin</string>
+    <string name="alerts_at_blocked">২৪ ঘণ্টা পরপর খুঁজলে তবেই সময় বেছে নেওয়া যায়</string>
+
+    <string name="content_feed">আপনার সাবস্ক্রিপশনে</string>
+    <string name="subs_hide_started">কিছুটা দেখা ভিডিও লুকান</string>
+    <string name="subs_hide_live">লাইভ লুকান</string>
+    <string name="subs_hide_planned">সামনে আসছে এমন ভিডিও লুকান</string>
+    <string name="subs_all_hidden">আপনি যে ধরনের ভিডিও লুকিয়েছেন, এখানে শুধু সেগুলোই আছে।</string>
+    <string name="subs_show_hidden">সবগুলো দেখান</string>
+    <string name="hide_live_words">লাইভ, স্ট্রিম, প্রিমিয়ার, আসছে, live, stream, premiere, upcoming, coming up, scheduled</string>
+    <string name="playlist_edit">প্লেলিস্ট এডিট করুন</string>
+    <string name="cover_use">কভার হিসেবে দিন</string>
+    <string name="cover_remove">প্রথম ছবিটি কভার হিসেবে দিন</string>
+    <string name="cover_changed">কভার বদলানো হয়েছে</string>
+    <string name="incognito_on_about">ইনকগনিটো চালু আছে। আপনি যা দেখেন বা সার্চ করেন, কিছুই সেভ হয় না।</string>
+    <string name="incognito_ends">অ্যাপ বন্ধ করলে এটিও বন্ধ হয়ে যায়।</string>
+    <string name="incognito_ends_after">অ্যাপ বন্ধ করলে বা %1$s ব্যবহার না করলে এটি বন্ধ হয়ে যায়।</string>
+    <string name="incognito_end">ইনকগনিটো কখন বন্ধ হবে</string>
+    <string name="incognito_end_never">অ্যাপ বন্ধ করলে</string>
+    <string name="incognito_end_after">%1$s ব্যবহার না করলে</string>
+
+    <string name="app_lock">অ্যাপ লক</string>
+    <string name="app_lock_about">অ্যাপ খোলার আগে ফিঙ্গারপ্রিন্ট, ফেস বা PIN চাইবে। সাউন্ড চলতে থাকবে।</string>
+    <string name="app_lock_needs">আগে এই ডিভাইসে স্ক্রিন লক চালু করুন। এখনই করতে ট্যাপ করুন।</string>
+    <string name="app_lock_always">প্রতিবার</string>
+    <string name="app_lock_after">%1$s পর ফিরে এলে</string>
+    <string name="app_lock_words">ফিঙ্গারপ্রিন্ট, আঙুলের ছাপ, ফেস, পিন, পাসওয়ার্ড, তালা, বাচ্চা, নিরাপত্তা, app lock, fingerprint, face, pin, password, protect, children, kids, secure, baccha</string>
+    <string name="app_locked">myTube লক করা আছে</string>
+    <string name="unlock">আনলক করুন</string>
+    <string name="menu_pages">মেইন মেনু</string>
+    <string name="menu_pages_fixed">সব সময় থাকে</string>
+    <string name="menu_pages_words">ট্যাব, নিচের বার, সাজানো, লুকানো, শর্টস, সাবস্ক্রিপশন, main menu, tabs, bottom bar, navigation, sort, order, hide, shorts, subscriptions</string>
+    <string name="everywhere">সব জায়গায়</string>
+    <string name="nowhere">কোথাও না</string>
+    <string name="hide_shorts_about">ছোট খাড়া ভিডিও দেখাবে না, সব জায়গায় বা শুধু কিছু জায়গায়</string>
+    <string name="hide_shorts_everywhere">মেইন মেনুর শর্টস পেজও</string>
+    <string name="hide_shorts_home">যে ভিডিও চলছে, তার নিচেও</string>
+    <string name="shorts_hide_here">হোমে শর্টস লুকান</string>
+    <string name="shorts_hide_everywhere">সব জায়গায় শর্টস লুকান</string>
+    <string name="hide_shorter">এর চেয়ে ছোট ভিডিও লুকান</string>
+    <string name="hide_longer">এর চেয়ে বড় ভিডিও লুকান</string>
+    <string name="hide_length_about">আপনার নিজের লিস্ট ছাড়া সব লিস্টে। শর্টস আর লাইভ এর মধ্যে পড়ে না।</string>
+    <string name="hide_length_words">কত বড়, কত লম্বা, মিনিট, ঘণ্টা, সীমা, ক্লিপ, length, duration, minutes, hours, limit, clips, boro, choto</string>
+    <string name="widget_add">“দেখা চালিয়ে যান” উইজেট</string>
+    <string name="widget_about">যেসব ভিডিও দেখা শেষ হয়নি, সেগুলো আপনার ডিভাইসের হোম স্ক্রিনে থাকবে</string>
+    <string name="widget_empty">দেখা বাকি আছে এমন কোনো ভিডিও নেই। কোনো ভিডিও মাঝখানে থামালে তা এখানে আসবে।</string>
+    <string name="widget_locked">অ্যাপ লক করা আছে, তাই এখানে কিছু দেখানো হচ্ছে না।</string>
+    <string name="widget_words">উইজেট, হোম স্ক্রিন, শর্টকাট, widget, home screen, launcher, shortcut, add</string>
+    <string name="clear_days">দিন বেছে নিন…</string>
+    <string name="clear_days_title">কোন দিন থেকে কোন দিন পর্যন্ত মুছবেন?</string>
+    <string name="clear_first_day">কোন দিন থেকে মুছবেন?</string>
+    <string name="clear_last_day">কোন দিন পর্যন্ত মুছবেন?</string>
+    <string name="backup_auto">নিজে থেকে ব্যাকআপ সেভ হবে</string>
+    <string name="backup_auto_about">আপনার বেছে নেওয়া ফোল্ডারে সেভ হবে। নতুন ব্যাকআপের জায়গা করতে সবচেয়ে পুরোনোটি মুছে যাবে।</string>
+    <string name="backup_every">কত দিন পরপর</string>
+    <string name="backup_daily">প্রতিদিন</string>
+    <string name="backup_weekly">প্রতি সপ্তাহে</string>
+    <string name="backup_monthly">৩০ দিন পরপর</string>
+    <string name="backup_keep">কয়টি ব্যাকআপ থাকবে</string>
+</resources>

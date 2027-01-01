@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playlists">প্লেলিস্ট</string>
+    <string name="playlists_own">আপনার</string>
+    <string name="playlists_saved">YouTube থেকে</string>
+    <string name="playlists_mixes">মিক্স</string>
+    <string name="playlists_empty">পছন্দের ভিডিও একসাথে প্লেলিস্টে রাখুন, যেমন গান বা শেখার ভিডিও।</string>
+    <string name="sort_recent">সম্প্রতি ব্যবহার করা</string>
+
+    <string name="playlist_deleted">“%s” মুছে ফেলা হয়েছে</string>
+    <string name="playlist_gone">এই প্লেলিস্ট আর নেই।</string>
+    <string name="playlist_empty">প্লেলিস্টটি খালি। কোনো ভিডিওর তিন ডটে ট্যাপ করে “প্লেলিস্টে সেভ করুন” বেছে নিন।</string>
+    <string name="watch_later_empty">পরে দেখার জন্য ভিডিও রেখে দিন। ভিডিওর তিন ডটে ট্যাপ করে এই লিস্টে সেভ করুন।</string>
+    <string name="add_videos">ভিডিও যোগ করুন</string>
+    <string name="search_playlist">এই লিস্টে সার্চ করুন</string>
+    <string name="share_playlist">প্লেলিস্ট শেয়ার করুন</string>
+    <string name="share_as_link">লিংক হিসেবে</string>
+    <string name="share_as_link_about">ভিডিওগুলো একটার পর একটা চলবে</string>
+    <string name="share_as_link_first">%2$dটির মধ্যে শুধু প্রথম %1$dটি চলবে</string>
+    <string name="share_as_text">লেখা হিসেবে</string>
+    <string name="share_as_text_about">সব ভিডিওর টাইটেল আর লিংক</string>
+    <string name="share_as_text_first">%2$dটির মধ্যে শুধু প্রথম %1$dটির টাইটেল আর লিংক</string>
+    <string name="remove_watched">দেখা ভিডিও সরান</string>
+    <plurals name="seen_to_the_end">
+        <item quantity="one">%dটি ভিডিও শেষ পর্যন্ত দেখা হয়েছে</item>
+        <item quantity="other">%dটি ভিডিও শেষ পর্যন্ত দেখা হয়েছে</item>
+    </plurals>
+    <plurals name="videos_removed_from">
+        <item quantity="one">“%2$s” থেকে %1$dটি ভিডিও সরানো হয়েছে</item>
+        <item quantity="other">“%2$s” থেকে %1$dটি ভিডিও সরানো হয়েছে</item>
+    </plurals>
+    <string name="filter_unwatched">না দেখা</string>
+
+    <string name="sort_by">সাজান</string>
+    <string name="sort_manual">নিজের মতো</string>
+    <string name="sort_manual_about">ভিডিও ওপরে-নিচে নিয়ে সাজাতে পারবেন</string>
+    <string name="sort_added_newest">সদ্য যোগ করা আগে</string>
+    <string name="sort_added_oldest">প্রথমে যোগ করা আগে</string>
+    <string name="sort_published_newest">নতুন ভিডিও আগে</string>
+    <string name="sort_published_oldest">পুরোনো ভিডিও আগে</string>
+    <string name="sort_popular">বেশি ভিউ আগে</string>
+    <string name="sort_title">নাম অনুযায়ী</string>
+    <string name="sort_shortest">ছোট ভিডিও আগে</string>
+    <string name="drag_to_move">জায়গা বদলাতে টানুন</string>
+    <string name="move_up">ওপরে নিন</string>
+    <string name="move_down">নিচে নিন</string>
+    <string name="move_to_top">সবার ওপরে নিন</string>
+    <string name="move_to_bottom">সবার নিচে নিন</string>
+    <string name="moved">জায়গা বদলানো হয়েছে</string>
+
+    <string name="select_videos">ভিডিও বেছে নিন</string>
+    <string name="tap_to_select">ট্যাপ করে বেছে নিন</string>
+    <string name="select_all">সব বেছে নিন</string>
+    <string name="select_none">সব বাদ দিন</string>
+    <string name="stop_selecting">বেছে নেওয়া বন্ধ করুন</string>
+    <plurals name="selected">
+        <item quantity="one">%dটি বেছে নিয়েছেন</item>
+        <item quantity="other">%dটি বেছে নিয়েছেন</item>
+    </plurals>
+    <plurals name="videos_play_next">
+        <item quantity="one">%dটি ভিডিও এরপর চলবে</item>
+        <item quantity="other">%dটি ভিডিও এরপর চলবে</item>
+    </plurals>
+    <plurals name="videos_added_to_queue">
+        <item quantity="one">%dটি ভিডিও কিউতে যোগ হয়েছে</item>
+        <item quantity="other">%dটি ভিডিও কিউতে যোগ হয়েছে</item>
+    </plurals>
+    <plurals name="save_videos_to">
+        <item quantity="one">%dটি ভিডিও কোথায় সেভ করবেন?</item>
+        <item quantity="other">%dটি ভিডিও কোথায় সেভ করবেন?</item>
+    </plurals>
+    <plurals name="videos_saved_to">
+        <item quantity="one">“%2$s”-এ %1$dটি ভিডিও সেভ হয়েছে</item>
+        <item quantity="other">“%2$s”-এ %1$dটি ভিডিও সেভ হয়েছে</item>
+    </plurals>
+    <string name="already_in_playlist">“%s”-এ আগে থেকেই আছে</string>
+
+    <string name="mix_about">YouTube-এর বানানো মিক্স, চলতেই থাকে</string>
+    <string name="save_to_you">“আপনি” পেজে সেভ করুন</string>
+    <string name="saved_to_you">সেভ হয়েছে। “আপনি” পেজে পাবেন।</string>
+    <string name="remove_from_you">“আপনি” পেজ থেকে সরান</string>
+    <string name="removed_from_you">“আপনি” পেজ থেকে সরানো হয়েছে</string>
+    <string name="copy_playlist">নিজের প্লেলিস্টে কপি করুন</string>
+    <plurals name="videos_copied">
+        <item quantity="one">%dটি ভিডিও আপনার নিজের প্লেলিস্টে কপি হয়েছে</item>
+        <item quantity="other">%dটি ভিডিও আপনার নিজের প্লেলিস্টে কপি হয়েছে</item>
+    </plurals>
+    <string name="copy_failed">লিস্টটি কপি করা গেল না। ইন্টারনেট ঠিক আছে কি না দেখে আবার চেষ্টা করুন।</string>
+    <string name="open">খুলুন</string>
+    <string name="loading_whole_list">পুরো লিস্ট লোড হচ্ছে: %d</string>
+</resources>
